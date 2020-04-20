@@ -59,12 +59,12 @@
     AND dcp_projectbrief||dcp_projectdescription||dcp_projectname !~*'FLOATING|TRANSITIONAL|FOSTER|ILLUMIN|RESIDENCE DISTRICT|LANDMARKS PRESERVATION COMMISSION'
     AND dcp_projectbrief||dcp_projectdescription||dcp_projectname !~*'EXISTING HOME|EXISTING HOUSE|NUMBER OF BEDS|EATING AND DRINKING|NO INCREASE|ENLARGEMENT|NON-RESIDENTIAL|LIVINGSTON|AMBULATORY'),
     ```
-5. Hard coded projects: 
-    * **include**: P2005M0053, P2009M0294, P2014M0257
+5. ~~Hard coded projects:~~
+    * ~~**include**: P2005M0053, P2009M0294, P2014M0257~~
         ```sql
         dcp_name ~* 'P2005M0053|P2009M0294|P2014M0257'
         ```
-    * **exclude**: P2016Q0238, P2016R0149, P2012M0255
+    * ~~**exclude**: P2016Q0238, P2016R0149, P2012M0255~~
         ```sql
         dcp_name !~* 'P2016Q0238|P2016R0149|P2012M0255'
         ```
