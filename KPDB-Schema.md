@@ -1,4 +1,3 @@
-
 Field | Definition
 -- | --
 Source | The name of the dataset the project came from
@@ -19,4 +18,3 @@ Senior Housing | Boolean. True if this is a Senior Housing project
 Assisted Living | Boolean. True if this is an Assisted Living project
 Inactive | Flag to indicate if the project is inactive or not. If we do not include DOB inactive jobs we will exclude this field
 Project ID | ID the groups records together into a single project
-
