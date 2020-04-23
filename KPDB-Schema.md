@@ -1,7 +1,7 @@
 Field | Definition
 -- | --
 Source | The name of the dataset the project came from
-ID | The ID of the project from the source dataset
+Record ID | The ID of the project from the source dataset
 Name | The name of the project as provided by the source
 Borough | The borough the project is located within
 Status | The current phase of the project
@@ -9,7 +9,7 @@ Type | The type of project. For DOB jobs this would be NB, Alt, etc.
 Units gross | The proposed number of units associated with the project as reported in the source data
 Units net | The number of future units that should be counted as part of the project after removing completed DOB units and deduplication
 Units built within 5 years | The number of units that should be completed within the next 5 years
-Units built within 15 years | The number of units that should be completed within the next 15 years
+Units built within 5-15 years | The number of units that should be completed within the next 15 years
 Units built after 15 years | The number of units that should be completed sometime after 15 years from this year
 Phasing assumption rational | The planner’s rationale for the timeline of a project
 Phasing: Assumed or Known | Boolean.  True if the phasing assumptions are known 
