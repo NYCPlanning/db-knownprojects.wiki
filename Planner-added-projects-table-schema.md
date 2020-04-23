@@ -5,7 +5,7 @@ Borough | The borough the project is located within
 Status | The current phase of the project
 Units gross | The proposed number of units associated with the project as reported in the source data
 Portion built within 5 years | The portion of the project should be completed within the next 5 years
-Portion built within 15 years | The portion of the project that should be completed within the next 15 years
+Portion built within 5-15 years | The portion of the project that should be completed within the next 15 years
 Portion built after 15 years | The portion of the project that should be completed sometime after 15 years from this year
 Phasing assumption rational | The planner’s rationale for the timeline of a project
 Phasing: Assumed or Known | Boolean.  True if the phasing assumptions are known 
