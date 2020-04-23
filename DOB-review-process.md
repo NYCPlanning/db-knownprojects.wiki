@@ -5,7 +5,7 @@
 2) Clusters that do have a needs_review flag (needs_review is 1) must be reviewed before we can do any automated unit counting. These clusters contain at least one DOB record with a **dob_multimatch** flag. This means that the DOB job overlapped with more than one cluster, and we need you to tell us which of these clusters (if any) it actually relates to.
 * For the accurate cluster, leave incorrect_match as 0
 * For the inaccurate cluster match, change the incorrect_match to 1
-* If none of the cluster matches are accurate for this DOB job, then change all incorrect_match to 0
+* If none of the cluster matches are accurate for this DOB job, then change all incorrect_match to 1
 
 How do you know you're done with your review?
 * Check that every DOB job with a dob_multimatch flag has no more than one record with a 0 incorrect_match
