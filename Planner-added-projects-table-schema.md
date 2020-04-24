@@ -1,5 +1,6 @@
 Field | Definition
 -- | --
+Record ID | The unique ID of the record
 Name | The name of the project as provided by the source
 Borough | The borough the project is located within
 Status | The current phase of the project
