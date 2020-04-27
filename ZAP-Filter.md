@@ -66,13 +66,16 @@ applicant_filter as (
 text_filter as (
 	SELECT dcp_name
 	FROM dcp_project
-	WHERE regexp_replace(
+	WHERE 
+        -- must include the following: 
+        regexp_replace(
 			dcp_projectbrief||dcp_projectdescription||dcp_projectname, 
 			'[^a-zA-Z0-9]+', ' ','g') ~* 
 		array_to_string(ARRAY[
 		'home','family','resid',
 		'appartment','apt','affordable',
 		'living', 'housi', 'mih','DUs'], '|')
+        -- must exclude the following: 
 	AND regexp_replace(
 			dcp_projectbrief||dcp_projectdescription||dcp_projectname, 
 			'[^a-zA-Z0-9]+', ' ','g') !~* 
