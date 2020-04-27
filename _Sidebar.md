@@ -3,4 +3,4 @@ KPDB
 + [Table Info](https://github.com/NYCPlanning/db-knownprojects/wiki/KPDB-Involved-tables)
   + [main schema](https://github.com/NYCPlanning/db-knownprojects/wiki/KPDB-Schema)
   + [corrections](https://github.com/NYCPlanning/db-knownprojects/wiki/KPDB-Corrections-Process) 
-+ [ZAP](https://github.com/NYCPlanning/db-knownprojects/wiki/ZAP-Filter)
++ [ZAP filter](https://github.com/NYCPlanning/db-knownprojects/wiki/ZAP-Filter)
