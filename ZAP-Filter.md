@@ -1,3 +1,17 @@
+## General Rules About the Filters: 
+After filtering, each record in the ZAP extract should satisfy the following: 
+1. at or after 2010
+2. is considered as residential:
+   + either have residential unit count related fields filled (non-NULL)
+   + or have text matched with provided patterns in `6`
+   + or both above
+3. not a school seat certification 
+4. doesn't have status code as on of the following:
+   + Record Closed
+   + Terminated
+   + Withdrawn
+5. doesn't have applicant type as DCP
+
 ## Detailed Filters
 For the purpose of Known Projects Database, we have the following filters:
 1. We __include__ records that have either `dcp_projectcompleted` or `dcp_certifiedreferred` at/after 2010, or have both  `dcp_projectcompleted` and `dcp_certifiedreferred` as NULL (which indicates a project is very new)
@@ -58,19 +72,6 @@ text_filter as (
 	AND dcp_projectbrief||dcp_projectdescription||dcp_projectname !~*'FLOATING|TRANSITIONAL|FOSTER|ILLUMIN|RESIDENCE DISTRICT|LANDMARKS PRESERVATION COMMISSION'
 	AND dcp_projectbrief||dcp_projectdescription||dcp_projectname !~*'EXISTING HOME|EXISTING HOUSE|NUMBER OF BEDS|EATING AND DRINKING|NO INCREASE|ENLARGEMENT|NON-RESIDENTIAL|LIVINGSTON|AMBULATORY'),
 ```
-## General Rules About the Filters: 
-After filtering, each record in the ZAP extract should satisfy the following: 
-1. at or after 2010
-2. is considered as residential:
-   + either have residential unit count related fields filled (non-NULL)
-   + or have text matched with provided patterns in `6`
-   + or both above
-3. not a school seat certification 
-4. doesn't have status code as on of the following:
-   + Record Closed
-   + Terminated
-   + Withdrawn
-5. doesn't have applicant type as DCP
 
 ## About `number_of_units`: 
 ### The `number_of_units` field is picked based on the following priority: 
