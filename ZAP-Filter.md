@@ -1,70 +1,91 @@
+## Detailed Filters
+For the purpose of Known Projects Database, we have the following filters:
+1. We __include__ records that have either `dcp_projectcompleted` or `dcp_certifiedreferred` at/after 2010, or have both  `dcp_projectcompleted` and `dcp_certifiedreferred` as NULL (which indicates a project is very new)
+```sql
+year_filter as (
+	SELECT dcp_name
+	FROM dcp_project
+	WHERE (extract(year FROM dcp_projectcompleted) >= 2010
+	or extract(year FROM dcp_certifiedreferred) >= 2010
+	or (dcp_projectcompleted is NULL and dcp_certifiedreferred is NULL))),
+```
+2. We __include__ records that have `statuscode` other than `Record Closed`, `Terminated`, `Withdrawn`
+```sql 
+-- note the followinf filter is used for exclusion not inclusion
+status_filter as (
+	SELECT dcp_name
+	FROM dcp_project
+	WHERE statuscode ~* 'Record Closed|Terminated|Withdrawn'),
+```
+3. We __include__ a record if a record has non-NULL and non-zero value in on of the following fields: `[dcp_numberofnewdwellingunits,dcp_totalnoofdusinprojecd,dcp_mihdushighernumber,dcp_mihduslowernumber,dcp_noofvoluntaryaffordabledus,dcp_residentialsqft]`, then it is considered as a residential project
+```sql
+resid_units_filter as (
+	SELECT dcp_name
+	FROM dcp_project
+	WHERE dcp_residentialsqft > 0
+	or dcp_totalnoofdusinprojecd > 0
+	or dcp_mihdushighernumber > 0
+	or dcp_mihduslowernumber > 0
+	or dcp_numberofnewdwellingunits > 0
+	or dcp_noofvoluntaryaffordabledus >0),
+```
+4. We __exclude__ school seat certifications projects. School seat certifications related projects are identified by the following filter: 
+```sql
+school_seat_filter as (
+	SELECT dcp_name
+	FROM dcp_project
+	WHERE dcp_sischoolseat is TRUE
+	or dcp_projectbrief||dcp_projectdescription||dcp_projectname like 'SS%'
+	or dcp_projectbrief||dcp_projectdescription||dcp_projectname ~* 'School seat cert'
+),
+```
+5. we __exclude__ any projects that have `DCP` as applicant type
+```sql
+applicant_filter as (
+	SELECT dcp_name
+	FROM dcp_project
+	WHERE dcp_applicanttype = 'DCP'),
+```
+6. We __include__ any projects that could be residential according to the following text pattern matching filter: 
+```sql
+text_filter as (
+	SELECT dcp_name
+	FROM dcp_project
+	WHERE statuscode !~* 'Record Closed|Terminated|Withdrawn'
+	AND dcp_applicanttype != 'DCP'
+	AND dcp_projectbrief||dcp_projectdescription||dcp_projectname ~*'home|family|resid|appartment|apt|affordable|dwell|living|housi|mih|DUs'
+	AND dcp_projectbrief||dcp_projectdescription||dcp_projectname !~*'RESIDENTIAL TO COMMERCIAL|SINGLE-FAMILY|SINGLE FAMILY|1-FAMILY|ONE FAMILY|ONE-FAMILY|1 FAMILY'
+	AND dcp_projectbrief||dcp_projectdescription||dcp_projectname !~*'FLOATING|TRANSITIONAL|FOSTER|ILLUMIN|RESIDENCE DISTRICT|LANDMARKS PRESERVATION COMMISSION'
+	AND dcp_projectbrief||dcp_projectdescription||dcp_projectname !~*'EXISTING HOME|EXISTING HOUSE|NUMBER OF BEDS|EATING AND DRINKING|NO INCREASE|ENLARGEMENT|NON-RESIDENTIAL|LIVINGSTON|AMBULATORY'),
+```
+## General Rules About the Filters: 
+After filtering, each record in the ZAP extract should satisfy the following: 
+1. at or after 2010
+2. is considered as residential:
+   + either have residential unit count related fields filled (non-NULL)
+   + or have text matched with provided patterns in `6`
+   + or both above
+3. not a school seat certification 
+4. doesn't have status code as on of the following:
+   + Record Closed
+   + Terminated
+   + Withdrawn
+5. doesn't have applicant type as DCP
 
-### For the purpose of Known Projects Database, we filter the records with the following criteria: 
-1. Temporal filter: Only taking projects with completion date or certification date at or after **2012**
+## About `number_of_units`: 
+### The `number_of_units` field is picked based on the following priority: 
+1. `dcp_numberofnewdwellingunits `: New_Dwelling_Units (This field may be omitted in future KPDB-runs as it becomes out of date)
+2. `dcp_totalnoofdusinprojecd` : Total_Dwelling_Units_In_Project
+3. `dcp_mihdushighernumber+dcp_noofvoluntaryaffordabledus`: MIH_Higher + voluntary_affordable_dwelling_units_non_mih (HED working to get the MIH_Higher filled in for all records)
+4. `dcp_mihduslowernumber+dcp_noofvoluntaryaffordabledus`: MIH_Lower + voluntary_affordable_dwelling_units_non_mih
 
-    ```sql
-    (extract(year from dcp_projectcompleted) >= 2012 or extract(year from dcp_certifiedreferred) >= 2012
-    ```
-
-2. Project status filter: **NOT** taking projects that are **record closed**, **terminated** or **withdrawn**
-
-    ```sql
-    statuscode !~* 'Record Closed|Terminated|Withdrawn'
-    ```
-    
-3. Applicant type filter: **NOT** taking projects with applicant type as **DCP**
-    ```sql
-    dcp_applicanttype != 'DCP'
-    ```
-
-4. Residential Flag Filter: 
-    * text search that indicates project **could be** residential: 
-        * home
-        * family
-        * resid
-        * appartment
-        * apt
-        * affordable
-        * dwell
-        * living
-        * housi
-        * mih
-        * DUs
-    * but **NOT**:
-        * RESIDENTIAL TO COMMERCIAL
-        * SINGLE-FAMILY|SINGLE FAMILY
-        * 1-FAMILY
-        * ONE FAMILY
-        * ONE-FAMILY
-        * 1 FAMILY
-        * FLOATING
-        * TRANSITIONAL
-        * FOSTER
-        * ILLUMIN
-        * RESIDENCE DISTRICT
-        * LANDMARKS PRESERVATION COMMISSION
-        * EXISTING HOME
-        * EXISTING HOUSE
-        * NUMBER OF BEDS
-        * EATING AND DRINKING
-        * NO INCREASE
-        * ENLARGEMENT
-        * NON-RESIDENTIAL
-        * LIVINGSTON
-        * AMBULATORY
-
-    ```sql
-    AND dcp_projectbrief||dcp_projectdescription||dcp_projectname ~*'home|family|resid|appartment|apt|affordable|dwell|living|housi|mih|DUs'
-    AND dcp_projectbrief||dcp_projectdescription||dcp_projectname !~*'RESIDENTIAL TO COMMERCIAL|SINGLE-FAMILY|SINGLE FAMILY|1-FAMILY|ONE FAMILY|ONE-FAMILY|1 FAMILY'
-    AND dcp_projectbrief||dcp_projectdescription||dcp_projectname !~*'FLOATING|TRANSITIONAL|FOSTER|ILLUMIN|RESIDENCE DISTRICT|LANDMARKS PRESERVATION COMMISSION'
-    AND dcp_projectbrief||dcp_projectdescription||dcp_projectname !~*'EXISTING HOME|EXISTING HOUSE|NUMBER OF BEDS|EATING AND DRINKING|NO INCREASE|ENLARGEMENT|NON-RESIDENTIAL|LIVINGSTON|AMBULATORY'),
-    ```
-5. ~~Hard coded projects:~~
-    * ~~**include**: P2005M0053, P2009M0294, P2014M0257~~
-        ```sql
-        dcp_name ~* 'P2005M0053|P2009M0294|P2014M0257'
-        ```
-    * ~~**exclude**: P2016Q0238, P2016R0149, P2012M0255~~
-        ```sql
-        dcp_name !~* 'P2016Q0238|P2016R0149|P2012M0255'
-        ```
+### Rules: 
+We take whichever the 4 bullet points above that's not null in above mentioned order as `number_of_units`
+```sql
+COALESCE(
+ dcp_numberofnewdwellingunits,
+ dcp_totalnoofdusinprojecd,
+ dcp_mihdushighernumber + dcp_noofvoluntaryaffordabledus,
+ dcp_mihduslowernumber + dcp_noofvoluntaryaffordabledus,
+ dcp_noofvoluntaryaffordabledus) as number_of_units,
+```
