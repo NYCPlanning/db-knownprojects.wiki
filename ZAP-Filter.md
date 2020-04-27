@@ -51,7 +51,7 @@ school_seat_filter as (
 	FROM dcp_project
 	WHERE dcp_sischoolseat is TRUE
 	or dcp_projectbrief||dcp_projectdescription||dcp_projectname like 'SS%'
-	or dcp_projectbrief||dcp_projectdescription||dcp_projectname ~* 'School seat cert'
+	or dcp_projectbrief||dcp_projectdescription||dcp_projectname ~* 'school seat|schools seat'
 ),
 ```
 5. we __exclude__ any projects that have `DCP` as applicant type
@@ -66,12 +66,31 @@ applicant_filter as (
 text_filter as (
 	SELECT dcp_name
 	FROM dcp_project
-	WHERE statuscode !~* 'Record Closed|Terminated|Withdrawn'
-	AND dcp_applicanttype != 'DCP'
-	AND dcp_projectbrief||dcp_projectdescription||dcp_projectname ~*'home|family|resid|appartment|apt|affordable|dwell|living|housi|mih|DUs'
-	AND dcp_projectbrief||dcp_projectdescription||dcp_projectname !~*'RESIDENTIAL TO COMMERCIAL|SINGLE-FAMILY|SINGLE FAMILY|1-FAMILY|ONE FAMILY|ONE-FAMILY|1 FAMILY'
-	AND dcp_projectbrief||dcp_projectdescription||dcp_projectname !~*'FLOATING|TRANSITIONAL|FOSTER|ILLUMIN|RESIDENCE DISTRICT|LANDMARKS PRESERVATION COMMISSION'
-	AND dcp_projectbrief||dcp_projectdescription||dcp_projectname !~*'EXISTING HOME|EXISTING HOUSE|NUMBER OF BEDS|EATING AND DRINKING|NO INCREASE|ENLARGEMENT|NON-RESIDENTIAL|LIVINGSTON|AMBULATORY'),
+	WHERE regexp_replace(
+			dcp_projectbrief||dcp_projectdescription||dcp_projectname, 
+			'[^a-zA-Z0-9]+', ' ','g') ~* 
+		array_to_string(ARRAY[
+		'home','family','resid',
+		'appartment','apt','affordable',
+		'living', 'housi', 'mih','DUs'], '|')
+	AND regexp_replace(
+			dcp_projectbrief||dcp_projectdescription||dcp_projectname, 
+			'[^a-zA-Z0-9]+', ' ','g') !~* 
+		array_to_string(ARRAY[
+		'RESIDENTIAL TO COMMERCIAL', 
+		'SINGLE-FAMILY', 'SINGLE FAMILY', 
+		'1-FAMILY', 'ONE FAMILY', 
+		'ONE-FAMILY', '1 FAMILY',
+		'FLOATING', 'TRANSITIONAL', 'FOSTER', 
+		'ILLUMIN', 'RESIDENCE DISTRICT', 
+		'LANDMARKS PRESERVATION COMMISSION',
+		'EXISTING HOME', 'EXISTING HOUSE', 
+		'NUMBER OF BEDS', 'EATING AND DRINKING', 
+		'NO INCREASE', 'ENLARGEMENT', 'NON-RESIDENTIAL', 
+		'LIVINGSTON', 'AMBULATORY', 
+		'APPLICATION FOR PARKING',
+		'CHAIRPERSON CERTIFICATION',
+		'ROOFTOP'], '|')),
 ```
 
 ## About `number_of_units`: 
@@ -85,9 +104,11 @@ text_filter as (
 We take whichever the 4 bullet points above that's not null in above mentioned order as `number_of_units`
 ```sql
 COALESCE(
- dcp_numberofnewdwellingunits,
- dcp_totalnoofdusinprojecd,
- dcp_mihdushighernumber + dcp_noofvoluntaryaffordabledus,
- dcp_mihduslowernumber + dcp_noofvoluntaryaffordabledus,
- dcp_noofvoluntaryaffordabledus) as number_of_units,
+		nullif(dcp_numberofnewdwellingunits,0),
+		nullif(dcp_totalnoofdusinprojecd,0),
+		nullif(dcp_mihdushighernumber+ 
+			dcp_noofvoluntaryaffordabledus,0),
+		nullif(dcp_mihduslowernumber+ 
+			dcp_noofvoluntaryaffordabledus,0))
+	as number_of_units,
 ```
