@@ -1,11 +1,12 @@
 ## General Rules About the Filters: 
 After filtering, each record in the ZAP extract should satisfy the following: 
-1. at or after 2010
+1. satisfy the year filter: 
+   + has `dcp_projectcompleted` or `dcp_certifiedreferred` at/after 2010
+   + or has both `dcp_projectcompleted` and `dcp_certifiedreferred` as NULL
 2. is considered as residential:
    + either have residential unit count related fields filled (non-NULL)
    + or have text matched with provided patterns in `6`
-   + or both above
-3. not a school seat certification 
+3. is not a school seat certification 
 4. doesn't have status code as on of the following:
    + Record Closed
    + Terminated
