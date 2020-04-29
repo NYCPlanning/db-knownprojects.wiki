@@ -9,8 +9,8 @@ Type | The type of project. For DOB jobs this would be NB, Alt, etc.
 Units gross | The proposed number of units associated with the project as reported in the source data
 Units net | The number of future units that should be counted as part of the project after removing completed DOB units and deduplication
 Units built within 5 years | The number of units that should be completed within the next 5 years
-Units built within 5-15 years | The number of units that should be completed within the next 15 years
-Units built after 15 years | The number of units that should be completed sometime after 15 years from this year
+Units built within 5-10 years | The number of units that should be completed within the next 10 years
+Units built after 10 years | The number of units that should be completed sometime after 10 years from this year
 Phasing assumption rational | The planner’s rationale for the timeline of a project
 Phasing: Assumed or Known | Boolean.  True if the phasing assumptions are known 
 NYCHA | Boolean. True if this is a NYCHA project
