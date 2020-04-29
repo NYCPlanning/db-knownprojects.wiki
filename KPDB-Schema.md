@@ -2,7 +2,7 @@ Field | Definition
 -- | --
 Source | The name of the dataset the project came from
 Record ID | The ID of the project from the source dataset
-Name | The name of the project as provided by the source
+Record name | The name of the project as provided by the source
 Borough | The borough the project is located within
 Status | The current phase of the project
 Type | The type of project. For DOB jobs this would be NB, Alt, etc.
