@@ -5,7 +5,7 @@ Original status | Source | Normalized status
 Active, Certified|DCP Applications|Certified
 Active, Initiation|DCP Applications| Seeking certification
 Active, Pre-Cert|DCP Applications| Seeking certification
-Active, Pre-PAS	DCP Applications| Seeking certification
+Active, Pre-PAS|DCP Applications| Seeking certification
 Complete|DCP Applications| Certified
 Filed|DOB| Seeking permit
 Future Rezoning|Future Neighborhood Studies|Potential
