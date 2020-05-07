@@ -18,20 +18,20 @@ Below describes what types of corrections can be made via the Correction table a
 A value is incorrect or missing and you know the correct information, so you'd like it to be reflected in the final output.
 record id | field | old value | new value | editor | date | project name | notes
 -- | -- | -- | -- | -- | -- | -- | --
-PK201932| units_gross | 200 | 180 | | baiyue| 4/20/2020| | some comments
+PK201932| units_gross | 200 | 180 | baiyue| 4/20/2020| | some comments
 
 **Remove a record**
 You do not want the record to be included in KPDB or any clustering logic.
 record id | field | old value | new value | editor | date | project name | notes
 -- | -- | -- | -- | -- | -- | -- | --
-PK201932| remove | | | | baiyue| 4/20/2020| | some comments
+PK201932| remove | | | baiyue| 4/20/2020| | some comments
 
 **Add a record** 
 There's a record in the source data that didn't make its way into the final KPDB and you'd like to have it included.
 **If you're adding a record during the third phase of manual research and the record should be part of a cluster, be sure to include the project ID in a separate record 
 record id | field | old value | new value | editor | date | project name | notes
 -- | -- | -- | -- | -- | -- | -- | --
-PK20302| add | | | | baiyue| 4/20/2020| | some comments
+PK20302| add | | | baiyue| 4/20/2020| | some comments
 
 ## Dependent variables:
 
