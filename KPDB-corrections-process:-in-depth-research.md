@@ -8,11 +8,30 @@ record id | field | old value | new value | editor | date | record name | Notes
 -- | -- | -- | -- | -- | -- | -- | --
 Unique ID of the project | Field where the value needs to be updated | Value that needs to be changed | New value | Name of person who made the edit | Date the edit was made | Name of the record | Notes from the editor
 
-It is important that the editor input record id, field, and old value values exactly as they appear in KPDB, including any capitalization and special characters.  Additionally, record id + field must be unique within the Correction table.  If there are instances where record id + field are not unique we will not ingest the data.
+It is important that the editor input record id, field, and old value values exactly as they appear in KPDB, including any capitalization and special characters.  KPDB field names and descriptions can be found [here](https://github.com/NYCPlanning/db-knownprojects/wiki/KPDB-Schema). Additionally, record id + field must be unique within the Correction table.  If there are instances where record id + field are not unique we will not ingest the data.
 
 ## Types of Corrections:
 
-The table below describes what types of corrections can be made via the Correction table.  If you'd like to make a correction that is not described, please reach out.
+Below describes what types of corrections can be made via the Correction table and gives an example of how to make the correction.  If you'd like to make a correction that is not described, please reach out.
+
+**Update the value of an existing record**
+A value is incorrect or missing and you know the correct information, so you'd like it to be reflected in the final output.
+record id | field | old value | new value | editor | date | project name | notes
+-- | -- | -- | -- | -- | -- | -- | --
+PK201932| units_gross | 200 | 180 | | baiyue| 4/20/2020| | some comments
+
+**Remove a record**
+You do not want the record to be included in KPDB or any clustering logic.
+record id | field | old value | new value | editor | date | project name | notes
+-- | -- | -- | -- | -- | -- | -- | --
+PK201932| remove | | | | baiyue| 4/20/2020| | some comments
+
+**Add a record** 
+There's a record in the source data that didn't make its way into the final KPDB and you'd like to have it included.
+**If you're adding a record during the third phase of manual research and the record should be part of a cluster, be sure to include the project ID in a separate record 
+record id | field | old value | new value | editor | date | project name | notes
+-- | -- | -- | -- | -- | -- | -- | --
+PK20302| add | | | | baiyue| 4/20/2020| | some comments
 
 ## Dependent variables:
 
