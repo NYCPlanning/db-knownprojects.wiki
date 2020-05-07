@@ -20,6 +20,10 @@ record id | field | old value | new value | editor | date | project name | notes
 -- | -- | -- | -- | -- | -- | -- | --
 PK201932| units_gross | 200 | 180 | baiyue| 4/20/2020| | some comments
 
+record id | field | old value | new value | editor | date | project name | notes
+-- | -- | -- | -- | -- | -- | -- | --
+PK201932| units_gross | | 180 | baiyue| 4/20/2020| | some comments
+
 **Remove a record**
 You do not want the record to be included in KPDB or any clustering logic.
 record id | field | old value | new value | editor | date | project name | notes
