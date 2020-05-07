@@ -41,6 +41,12 @@ PK20302| add | | | baiyue| 4/20/2020| | some comments
 
 Sometimes the value in one field is dependent on another value.  It's important to keep these dependencies in mind as you're updating values.  If you update a value that has a dependency, make sure you update the related variables so that things remain in sync.
 
+Component | Dependencies
+-- | --
+Phasing proportions | Date and status
+Units built within X years | Phasing proportions
+Project ID | Geometry for all records and date for DOB matches
+
 # Planner Added Projects
 There are instances when a Planner knows about a future housing project that is not captured in any of the input sources.  When this happens, a record is created within the Planner Added Projects table.  The layout of the Planner Added Projects table is outlined [here](https://github.com/NYCPlanning/db-knownprojects/wiki/KPDB-Schema). It is important that the Record ID is unique throughout the table and that if there is a corresponding geometry in the Correcting geometries shapefile that the two records have the same Record ID.  Additionally, it is important that every relevant component is filled out for a record.
 
@@ -51,6 +57,12 @@ There are several tools that you can use to create this shapefile, including: [g
 
 The geometry from this file will overwrite the geometry of the record with a matching record ID in the original file, regardless if the geometry has changed in the source data between versions.  If after editing the geometry of a record the record should be grouped with a set of other records don't forget to add the correct Project ID	to the Correction table.
 
+# Incorporating the research
+After the research is complete and the three tables are returned the team
+1) Appends the planner added projects to the KPDB
+2) Applies the new values and geometries from the Correction table and shapefile  
+3) Reruns the units_net calculation based on new units gross and project ID values
+*please note that no spatial clustering is done after the third phase of research
 
 
 **Everything below this is old.  If the text below is no longer relevant please delete.  If we need it where should it go?**
