@@ -34,15 +34,15 @@ DCP application data requires a lot more pre-processing than the other sources. 
 + **`project_geoms`:**
 
 ## Manual review tables
-* **`clusters.{VERSION}`:**
+* **`clusters.{VERSION}`:** Contains records from all project-level tables except for `dcp_housing_proj`, `dcp_n_study_future_proj`, and `dcp_n_study_projected_proj`, where the record from one source spatially overlaps with a record from another source. The set of all spatially overlapping clusters gets assigned a `cluster_id`. The `sub_cluster_id` comes from the first manual review stage. It is initially 1, but gets overwritten by data in the `reviewed_clusters.{VERSION}` table. There are more clusters in this table than in `reviewed_clusters.{VERSION}`. This is because we do not output clusters for review where the `units_gross` match exactly. The assumption is that these refer to the same project, and so do not need review. This table gets downloaded from carto, along with the results from reviewing "clusters_unresolved_{VERSION}"
 * **`dob_review`:**
 * **`kpdb_corrections`:**
-* **`reviewed_clusters.{VERSION}`**
-* **`reviewed_dob_match.{VERSION}`**
+* **`reviewed_clusters.{VERSION}`:** This contains the results of the first manual review phase. It is downloaded from carto. The review table on carto is called "clusters_unresolved_{VERSION}". The difference between this table and "clusters_{VERSION}" is that it does not contain clusters where `gross_units` is the same for every row. 
+* **`reviewed_dob_match.{VERSION}`:**
 
 ## Intermediate tables
-* **`combined`:**
-* **`combined_dob`:**
+* **`combined`:** A combination of all project-level tables (those with the "_proj" suffix), excluding DOB records. This is the table that gets updated with the correct `sub_cluster_id` after the first round of manual review.
+* **`combined_dob`:** 
 * **`kpdb_gross.{VERSION}`:**
 * **`combined.{VERSION}`:**
 
