@@ -1,29 +1,28 @@
-**Working document**
 
-Original status | Source | Normalized status
+Original status | Source | Proposed status
 -- | -- | --
-Active, Certified|DCP Applications|Certified
-Active, Initiation|DCP Applications| Seeking certification
-Active, Pre-Cert|DCP Applications| Seeking certification
-Active, Pre-PAS|DCP Applications| Seeking certification
-Complete|DCP Applications| Certified
-Filed|DOB| Seeking permit
-Future Rezoning|Future Neighborhood Studies|Potential
-In progress|DOB| Seeking permit
-In progress (last plan disapproved)|DOB|On-Hold
-On-Hold, Initiation|DCP Applications|On-Hold
-On-Hold, Pre-Cert|DCP Applications|On-Hold
-On-Hold, Pre-PAS|DCP Applications|On-Hold
-Partial Complete|DOB|Partial Complete
-Permit issued|DOB|Permit issued
-Potential|DCP Planner-Added Projects|Potential
-Projected|EDC Projected Projects|Potential
-Projected|Empire State Development Projected Projects|Potential
-Projected|Future City-Sponsored RFPs/RFEIs|Potential
-Projected|HPD Projected Closings|Potential
-Projected Development|Neighborhood Study Projected Development Sites|Potential
-Rezoning Commitment|Neighborhood Study Rezoning Commitments|Potential
-RFP designated; financing closed|HPD RFPs| Financed
-RFP designated; financing not closed|HPD RFPs| Seeking financing
-RFP issued; financing not closed|HPD RFPs| Seeking financing
-Withdrawn|DOB| Withdrawn
+Active, Initiation | DCP Applications | DCP 1: Expression of interest
+On-Hold, Initiation | DCP Applications | DCP 1: Expression of interest
+Active, Pre-Cert | DCP Applications | DCP 2: Application in progress
+Active, Pre-PAS | DCP Applications | DCP 2: Application in progress
+On-Hold, Pre-Cert | DCP Applications | DCP 2: Application in progress
+On-Hold, Pre-PAS | DCP Applications | DCP 2: Application in progress
+Active, Certified | DCP Applications | DCP 3: Certified/Referred
+Complete | DCP Applications | DCP 4: Zoning Implemented
+Filed | DOB | DOB 1: Application filed
+In progress (last plan disapproved) | DOB | DOB 2: Application in progress
+In progress | DOB | DOB 2: Application in progress
+Permit issued | DOB | DOB 3: Construction permit issued
+Partial Complete | DOB | DOB 4: CofO issued for part of building
+Complete | DOB | DOB 5: CofO issued for entire building
+Inactive | DOB | DOB 9: Application inactive
+Potential | DCP Planner-Added Projects | Potential
+Projected | EDC Projected Projects | Potential
+Projected | Empire State Development Projected Projects | Potential
+Rezoning Commitment | Neighborhood Study Rezoning Commitments | Potential
+Projected Development | Neighborhood Study Projected Development Sites | Potential
+Future Rezoning | Future Neighborhood Studies | Potential
+RFP issued; financing not closed | HPD RFPs | HPD 1: RFP Issued
+RFP designated; financing not closed | HPD RFPs | HPD 2: RFP Designated
+RFP designated; financing closed | HPD RFPs | HPD 4: Financing Closed
+Projected | HPD Projected Closings | HPD 3: Projected Closing
