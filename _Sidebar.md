@@ -4,7 +4,7 @@
   + [Planner-added Projects Schema](https://github.com/NYCPlanning/db-knownprojects/wiki/Planner-added-projects-table-schema)
 + [Creation Process](https://github.com/NYCPlanning/db-knownprojects/wiki/Build-Process)
   + [(Cluster-1) Review](https://github.com/NYCPlanning/db-knownprojects/wiki/Cluster-review-process)
-  + [(Cluster-2) DOB Review](https://github.com/NYCPlanning/db-knownprojects/wiki/DOB-review-process)
+  + [(Cluster-2) Review](https://github.com/NYCPlanning/db-knownprojects/wiki/DOB-review-process)
   + [Corrections Process](https://github.com/NYCPlanning/db-knownprojects/wiki/KPDB-Corrections-Process)
 + Source Specific Info
   + [ZAP Filters](https://github.com/NYCPlanning/db-knownprojects/wiki/ZAP-Filter)
