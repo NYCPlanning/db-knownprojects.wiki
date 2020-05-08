@@ -1,3 +1,5 @@
+# Known Projects Database (KPDB)
+
 - The Known Projects DB contains information on future housing starts. It gathers data from 9-11 data sources (depending on use case, see below), compares the information in each data source to ensure that units existing in multiple sources are not counted more than once, and then aggregates these sources. It incorporates granular information at the project-level, including project statuses, estimated project phasing, and borough planner input on projects where available.
 - The Known Projects DB presents housing information at the project-level. Therefore, it can be used for growth planning citywide as well as granular looks at neighborhood-level expected growth.
 - The Known Projects DB is currently used to create the School Construction Authority's (SCA) Housing Pipeline.
@@ -20,5 +22,6 @@
 ### Secondary Data Sources
 - **Neighborhood study projected developments**- The count of units each adopted neighborhood study from the current administration is expected to develop. These projections are not site-specific, and are highly speculative. **These projects should not necessarily be included for planning purposes, depending on need.**
 - **Future neighborhood studies**- The count of units each future neighborhood study is projected to develop. These projections are not site-specific, and are highly speculative. Because these rezonings have not yet been adopted, we include a certainty discount factor, and we do not deduplicate. **These projects should not necessarily be included for planning purposes.**
+
 
 ![source tables](https://github.com/NYCPlanning/Known-Projects-Database/blob/master/Capture.PNG)
