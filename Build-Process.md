@@ -18,4 +18,4 @@
 8. Finally, Data Engineering incorporates the planner-added project table, changes records based on the corrections file, and updates geometries where necessary. Once all of these edits incorporated, they produce the final KPDB by re-running the automated unit deduplication.
 
 # Resolve Cluster: 
-![cluster](https://user-images.githubusercontent.com/13207770/79247804-f916fd80-7e48-11ea-90a9-eff3f81f631b.png)
+![cluster](https://user-images.githubusercontent.com/13207770/81412040-3fdad900-9111-11ea-9a59-711c987aa7cc.png)
