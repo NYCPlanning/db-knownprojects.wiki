@@ -12,6 +12,7 @@ After filtering, each record in the ZAP extract should satisfy the following:
    + Terminated
    + Withdrawn
 5. doesn't have applicant type as DCP
+6. all projects marked as `remove` in the corrections table are removed, and all projects marked as `add` in the corrections table are added, regardless of above rules
 
 ## Detailed Filters
 For the purpose of Known Projects Database, we have the following filters:
