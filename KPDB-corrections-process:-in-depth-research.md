@@ -51,7 +51,7 @@ PK201932| remove | | | baiyue| 4/20/2020| dcp_applications  | some comments
 There's a record in the source data that didn't make its way into the final KPDB and you'd like to have it included.  In the record name column include the name of the source dataset.
 If you're adding a record during the third phase of manual research and the record should be part of a cluster, be sure to include the `project_id` in a separate corrections table row.
 
-record id | field | old value | new value | editor | date | project name | notes
+record_id | field | old value | new value | editor | date | record_name | Notes
 -- | -- | -- | -- | -- | -- | -- | --
 PK20302| add | | | baiyue| 4/20/2020| dcp_applications | some comments
 
