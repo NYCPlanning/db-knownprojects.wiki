@@ -67,7 +67,7 @@ Project ID | Geometry (for all records) and date (for DOB records)
 
 # Planner-Added Projects
 
-There are instances when a Planner knows about a future housing project that is not captured in any of the input sources.  When this happens, a record is created within the Planner-Added Projects table.  The layout of the Planner-Added Projects table is outlined [here](https://github.com/NYCPlanning/db-knownprojects/wiki/KPDB-Schema). It is important that the Record ID is unique throughout the table. If there is a corresponding geometry in the Correcting geometries shapefile (see the next section for description), make sure that the geometry record and the Planner-Added Projects record have the same Record ID so we can link them.  Additionally, it is important that every relevant component is filled out for a record.
+There are instances when a Planner knows about a future housing project that is not captured in any of the input sources.  When this happens, a record is created within the Planner-Added Projects table.  The layout of the Planner-Added Projects table is outlined [here](https://github.com/NYCPlanning/db-knownprojects/wiki/Planner-added-projects-table-schema). It is important that the Record ID is unique throughout the table. If there is a corresponding geometry in the Correcting geometries shapefile (see the next section for description), make sure that the geometry record and the Planner-Added Projects record have the same Record ID so we can link them.  Additionally, it is important that every relevant component is filled out for a record.
 
 # Correcting geometries
 
