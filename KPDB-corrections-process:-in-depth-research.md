@@ -31,29 +31,29 @@ Below describes what types of corrections can be made via the Correction table, 
 ### Update the value of an existing record
 
 A value is incorrect or missing and you know the correct information, so you'd like it to be reflected in the final output.
-record id | field | old value | new value | editor | date | project name | notes
+record_id | field | old value | new value | editor | date | record_name | Notes
 -- | -- | -- | -- | -- | -- | -- | --
 PK201932| units_gross | 200 | 180 | baiyue| 4/20/2020| | some comments
 
-record id | field | old value | new value | editor | date | project name | notes
+record_id | field | old value | new value | editor | date | record_name | Notes
 -- | -- | -- | -- | -- | -- | -- | --
 PK201932| units_gross | | 180 | baiyue| 4/20/2020| | filling in missing unit count
 
 ### Remove a record
 
-You do not want the record to be included in KPDB or any clustering logic.
-record id | field | old value | new value | editor | date | project name | notes
+You do not want the record to be included in KPDB or any clustering logic.  In the record name column include the name of the source dataset.
+record_id | field | old value | new value | editor | date | record_name | Notes
 -- | -- | -- | -- | -- | -- | -- | --
-PK201932| remove | | | baiyue| 4/20/2020| | some comments
+PK201932| remove | | | baiyue| 4/20/2020| dcp_applications  | some comments
 
 ### Add a record
 
-There's a record in the source data that didn't make its way into the final KPDB and you'd like to have it included.
+There's a record in the source data that didn't make its way into the final KPDB and you'd like to have it included.  In the record name column include the name of the source dataset.
 If you're adding a record during the third phase of manual research and the record should be part of a cluster, be sure to include the `project_id` in a separate corrections table row.
 
 record id | field | old value | new value | editor | date | project name | notes
 -- | -- | -- | -- | -- | -- | -- | --
-PK20302| add | | | baiyue| 4/20/2020| | some comments
+PK20302| add | | | baiyue| 4/20/2020| dcp_applications | some comments
 
 ## Dependent variables
 
@@ -82,7 +82,8 @@ The geometry from this file will overwrite the geometry of the record with a mat
 After the research is complete and the three tables are returned to Data Engineering, we will:
 
 1) Append the planner added projects to the KPDB
-2) Apply the new values and geometries from the Correction table and shapefile  
-3) Rerun the units_net calculation based on new units_gross and project ID values
+2) Remove and add records based on records in the Correction table
+3) Apply the new values and geometries from the Correction table and shapefile  
+4) Rerun the units_net calculation based on new units_gross and project ID values
 
 **Please note that no spatial clustering is done after the third phase of research. To assign records to a specific project, the reviewer must explicitly specify the project_id.**
