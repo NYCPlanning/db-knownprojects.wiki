@@ -7,17 +7,17 @@ DCP application data requires a lot more pre-processing than the other sources. 
 
 * dcp_application:
 * dcp_application_proj:
-* dcp_housing:
-* dcp_housing_proj:
+* dcp_housing: A copy of devDB
+* dcp_housing_proj: devDB with formatted dates, BBL geometries, and shared schema
 * dcp_knownprojects:
-* dcp_n_study:
-* dcp_n_study_proj:
-* dcp_n_study_future:
-* dcp_n_study_future_proj:
-* dcp_n_study_projected:
-* dcp_n_study_projected_proj:
-* dcp_planneradded:
-* dcp_planneradded_proj:
+* dcp_n_study: Neighborhood study rezoning commitment input data
+* dcp_n_study_proj: Neighborhood study data rolled up to the level of a commitment site. Geometries are the union of BBL geometries in dcp_n_study. The record_id is a hash, and the record_name contains both the neighborhood study and the commitment site. In shared schema.
+* dcp_n_study_future: Input data for future neighborhood studies
+* dcp_n_study_future_proj: Version of dcp_n_study_future in shared schema. The record_id is a hash and the record_name specifies the future rezoning development. Geometry from dcp_n_study_future.
+* dcp_n_study_projected: Input data for Neighborhood Study Projected Development Sites
+* dcp_n_study_projected_proj: Version of dcp_n_study_projected in the shared schema. Effective date is normalized. Geometries come from dcp_n_study_projected.
+* dcp_planneradded: Contains projects manually identified by planners in pre-2020 versions of KPDB.
+* dcp_planneradded_proj: Version of dcp_planneradded in shared schema
 * edc_projects:
 * edc_projects_proj:
 * esd_projects:
