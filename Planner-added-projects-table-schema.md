@@ -9,7 +9,7 @@ Portion built within 5 years | The portion of the project should be completed wi
 Portion built within 5-10 years | The portion of the project that should be completed within the next 10 years
 Portion built after 10 years | The portion of the project that should be completed sometime after 10 years from this year
 Phasing assumption rational | The planner’s rationale for the timeline of a project
-Phasing: Assumed or Known | Boolean.  True if the phasing assumptions are known 
+Phasing: Assumed or Known | Boolean.  True if the phasing assumptions are known
 NYCHA | Boolean. True if this is a NYCHA project
 Group Quarters | Boolean. True if this is a Group Quarters project
 Senior Housing | Boolean. True if this is a Senior Housing project
@@ -22,5 +22,3 @@ Lead planner name | Name of the lead planner
 Editor | Name of person who added the record into the planner added projects table
 Planner notes | Additional notes from the planner
 Date | Date the project was added
-
-

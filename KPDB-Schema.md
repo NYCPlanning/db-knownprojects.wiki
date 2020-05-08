@@ -24,4 +24,3 @@ Field | Long form Name | Definition
 `assisted_living` | Assisted Living | Boolean. True if this is an Assisted Living project
 `inactive` | Inactive | Flag to indicate if the project is inactive or not. If we do not include DOB inactive jobs we will exclude this field
 `geom`| geometry | geometry(Geometry,4326)
-

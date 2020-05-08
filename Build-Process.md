@@ -1,4 +1,5 @@
-# Workflow:
+# Workflow
+
 ![workflow](https://user-images.githubusercontent.com/13207770/79246248-2662ac00-7e47-11ea-961a-8778f0317b56.png)
 
 1. Data Engineering puts all source-data tables into Postgis, extracting relevant columns. Some normalization happens here. This includes: getting dates into a consistent format, generating unique record IDs where they don't yet exist, and the direct mapping of columns in the source data to the KPDB schema. There is also a lot of preprocessing of ZAP records in this step, such as combining dates from original applications with the most recent unit-count data from renewals. This normalization lets us combine the different source data tables into one giant table.
@@ -17,5 +18,6 @@
 
 8. Finally, Data Engineering incorporates the planner-added project table, changes records based on the corrections file, and updates geometries where necessary. Once all of these edits incorporated, they produce the final KPDB by re-running the automated unit deduplication.
 
-# Resolve Cluster: 
+# Resolve Cluster
+
 ![cluster](https://user-images.githubusercontent.com/13207770/81412040-3fdad900-9111-11ea-9a59-711c987aa7cc.png)

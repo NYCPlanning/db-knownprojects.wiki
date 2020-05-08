@@ -24,4 +24,3 @@ Neighborhood Study Rezoning Commitments | Jerome and Bay Street Corridor | Provi
 Neighborhood Study Rezoning Commitments | ENY and East Harlem | Assumption | Next 5 years (based on rezoing effective date)
 Neighborhood Study Projected Development Sites | n/a | Assumption | Remaining units evenly distributed across each year of the estimated buildout timeline
 Future Neighborhood Studies | n/a | Assumption | Units evenly distributed across each year of the estimated buildout timeline.
-
