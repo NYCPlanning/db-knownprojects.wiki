@@ -64,6 +64,7 @@ Component | Dependencies
 Phasing proportions | Date and status
 Units built within each phase | Phasing proportions
 Project ID | Geometry (for all records) and date (for DOB records)
+Units net | Units gross and Project ID
 
 # Planner-Added Projects
 
