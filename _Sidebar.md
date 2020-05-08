@@ -5,7 +5,7 @@
 + [Creation Process](https://github.com/NYCPlanning/db-knownprojects/wiki/Build-Process)
   + [(Cluster-1) Review](https://github.com/NYCPlanning/db-knownprojects/wiki/Cluster-review-process)
   + [(Cluster-2) Review](https://github.com/NYCPlanning/db-knownprojects/wiki/DOB-review-process)
-  + [Corrections Process](https://github.com/NYCPlanning/db-knownprojects/wiki/KPDB-Corrections-Process)
+  + [Corrections Research](https://github.com/NYCPlanning/db-knownprojects/wiki/KPDB-corrections-process:-in-depth-research)
 + Source Specific Info
   + [ZAP Filters](https://github.com/NYCPlanning/db-knownprojects/wiki/ZAP-Filter)
 + [Phasing Assumptions](https://github.com/NYCPlanning/db-knownprojects/wiki/Phasing-Assumptions)
