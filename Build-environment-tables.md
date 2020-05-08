@@ -41,10 +41,14 @@ DCP application data requires a lot more pre-processing than the other sources. 
 * **`reviewed_dob_match.{VERSION}`:** This contains the results of the second manual review phase. After reviewers complete reviews of "dob_review_{VERSION}" on carto, the results get loaded back into the build environment in [dob_review_to_build.py](https://github.com/NYCPlanning/db-knownprojects/blob/master/knownprojects_build/python/dob_review_to_build.py).
 
 ## Intermediate tables
-* **`combined`:** A combination of all project-level tables (those with the "_proj" suffix), excluding DOB records. This is the table that gets updated with the correct `sub_cluster_id` after the first round of manual review.
-* **`combined_dob`:** 
-* **`kpdb_gross.{VERSION}`:**
-* **`combined.{VERSION}`:**
+* **`combined`:** A combination of all project-level tables (those with the "_proj" suffix), excluding DOB records. This is the table that gets updated with the correct `sub_cluster_id` after the first round of manual review. Created in [combine.sql](https://github.com/NYCPlanning/db-knownprojects/blob/master/knownprojects_build/sql/combine.sql)
+* **`kpdb_gross.{VERSION}`:** This is a combination of `combined`, described above, and `dcp_housing_proj`. Records that come from `dcp_housing_proj` get updated `project_id`s from `reviewed_dob_match.{VERSION}`, unless the reviewers have indicated that the match was inaccurate. DOB-records that did not accurately match with a non-DOB record get stand-alone `project_id`s. Unlike `kpdb.{VERSION}`, this table has not yet gone through unit deduplication between sources. `kpdb_gross.{VERSION}` is created in [update_combined_dob.sql](https://github.com/NYCPlanning/db-knownprojects/blob/master/knownprojects_build/sql/update_combined_dob.sql).
+* **`combined.{VERSION}`:** Same as `combined`. Stores previous versions for back-ups.
 
 ## Output tables
-* **`kpdb.{VERSION}`:**
+* **`kpdb.{VERSION}`:** This is version of KPDB that gets sent for final manual review. To create this table:
+     1. Table gets created in [resolve_clusters.py](https://github.com/NYCPlanning/db-knownprojects/blob/master/knownprojects_build/python/resolve_clusters.py), where `kpdb_gross.{VERSION}` undergoes unit deduplication.
+     2. Records from `dcp_n_study_future_proj` and `dcp_n_study_projected_proj` get appended in [add_remaining_n_study.sql](https://github.com/NYCPlanning/db-knownprojects/blob/master/knownprojects_build/sql/add_remaining_n_study.sql).
+     3. Phasing mapping from status fields and dates occurs in [phasing.sql](https://github.com/NYCPlanning/db-knownprojects/blob/master/knownprojects_build/sql/phasing.sql) and [phasing_counts.sql](https://github.com/NYCPlanning/db-knownprojects/blob/master/knownprojects_build/sql/phasing_counts.sql).
+     4. Status phrases get normalized in [normalize_status.sql](https://github.com/NYCPlanning/db-knownprojects/blob/master/knownprojects_build/sql/normalize_status.sql).
+     5. Boolean flags get populated in [assign_boolean.sql](https://github.com/NYCPlanning/db-knownprojects/blob/master/knownprojects_build/sql/assign_boolean.sql).
