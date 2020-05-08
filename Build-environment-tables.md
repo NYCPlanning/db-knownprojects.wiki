@@ -1,7 +1,7 @@
 # Description of tables in the knownprojects build environment
 
 ## Source tables
-There are two types of source tables. Those without a '_proj' suffix are raw source data, as imported from recipes. Those with the '_proj' suffix are "project-level tables." This means that they have been converted to a shared schema, have normalized date fields, have geometries merged from mappluto where necessary, and have on row per project per source (i.e. sources that list one row per BBL have these rows "rolled up" into a single record).
+There are two types of source tables. Those without a `_proj` suffix are raw source data, as imported from recipes. Those with the `_proj` suffix are "project-level tables." This means that they have been converted to a shared schema, have normalized date fields, have geometries merged from mappluto where necessary, and have on row per project per source (i.e. sources that list one row per BBL have these rows "rolled up" into a single record).
 
 DCP application data requires a lot more pre-processing than the other sources. See the ZAP table section below.
 
@@ -28,6 +28,10 @@ DCP application data requires a lot more pre-processing than the other sources. 
 * hpd_rfp_proj:
 
 ## ZAP tables
++ dcp_project
++ dcp_projectaction
++ dcp_projectbbl
++ project_geoms
 
 ## Manual review tables
 * clusters.{VERSION}:
