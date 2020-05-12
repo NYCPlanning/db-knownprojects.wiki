@@ -71,6 +71,8 @@ Borough | Geometry
 
 There are instances when a Planner knows about a future housing project that is not captured in any of the input sources.  When this happens, a record is created within the Planner-Added Projects table.  The layout of the Planner-Added Projects table is outlined [here](https://github.com/NYCPlanning/db-knownprojects/wiki/Planner-added-projects-table-schema). It is important that the Record ID is unique throughout the table. If there is a corresponding geometry in the Correcting geometries shapefile (see the next section for description), make sure that the geometry record and the Planner-Added Projects record have the same Record ID so we can link them.  Additionally, it is important that every relevant component is filled out for a record.
 
+Only new records should be added to and edited within the Planner-Added Projects table.  Planner-Added Project records that are already within KPDB should be considered as "locked in."  Edits to these existing records should be done in the manual corrections table.  Only new records in the Planner-Added Projects table will be appended to the final KPDB.
+
 # Correcting geometries
 
 If the spatial data for a record is incorrect or missing, you can correct or create the geometry by supplying a shapefile.  The shapefile should have two components: Record ID and corrected geometry.
