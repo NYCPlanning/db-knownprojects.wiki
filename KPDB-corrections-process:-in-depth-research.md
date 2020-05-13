@@ -33,27 +33,28 @@ Below describes what types of corrections can be made via the Correction table, 
 A value is incorrect or missing and you know the correct information, so you'd like it to be reflected in the final output.
 record_id | field | old value | new value | editor | date | record_name | Notes
 -- | -- | -- | -- | -- | -- | -- | --
-PK201932| units_gross | 200 | 180 | baiyue| 4/20/2020| | some comments
+P2015R0339| units_gross | 200 | 180 | baiyue| 4/20/2020| | some comments
 
 record_id | field | old value | new value | editor | date | record_name | Notes
 -- | -- | -- | -- | -- | -- | -- | --
-PK201932| units_gross | | 180 | baiyue| 4/20/2020| | filling in missing unit count
+P2015R0339| units_gross | | 180 | baiyue| 4/20/2020| | filling in missing unit count
 
 ### Remove a record
 
-You do not want the record to be included in KPDB or any clustering logic.  In the record name column include the name of the source dataset.
+You do not want the record to be included in KPDB or any clustering logic. 
+
 record_id | field | old value | new value | editor | date | record_name | Notes
 -- | -- | -- | -- | -- | -- | -- | --
-PK201932| remove | | | baiyue| 4/20/2020| dcp_applications  | some comments
+P2015R0339| remove | | | baiyue| 4/20/2020| Stanley Avenue and Glen Avenue  | some comments
 
 ### Add a record
 
-There's a record in the source data that didn't make its way into the final KPDB and you'd like to have it included.  In the record name column include the name of the source dataset.
+There's a record in the source data that didn't make its way into the final KPDB and you'd like to have it included.
 If you're adding a record during the third phase of manual research and the record should be part of a cluster, be sure to include the `project_id` in a separate corrections table row.
 
 record_id | field | old value | new value | editor | date | record_name | Notes
 -- | -- | -- | -- | -- | -- | -- | --
-PK20302| add | | | baiyue| 4/20/2020| dcp_applications | some comments
+P2015R0339| add | | | baiyue| 4/20/2020| Stanley Avenue and Glen Avenue | some comments
 
 ## Dependent variables
 
