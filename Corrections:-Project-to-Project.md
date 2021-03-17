@@ -4,3 +4,65 @@ This is the process to identify related projects from different source tables us
 > Note: `DOB`, `Neighborhood Study Rezoning Commitments`, `Future Neighborhood Studies` are excluded from the spatial-overlap process and will be added later
 
 ## Instructions:
+### Expected corrections file format
+| record_id | action | record_id_match| 
+|----------|-------|---------|
+|          9    | reassign | 2 |
+|           7    | reassign |     NULL    |
+|          8    | combine  | 3 |
+
+### Schema
+| Field | Value | 
+|----------|-------|
+| record_id| target record_id|
+| action   | `combine`/`reassign`/`NULL` |
+|record_id_match| a record_id from another group of records to apply the action on|
+
+> Note: if action is `NULL`(leave as blank in csv or excel), it's indicating that we will create a new stand-alone project
+
+## How does it work?
+### Example of matched records (`_project_record_ids` table):
+| project_record_ids |
+|------------|
+| `{1,2,3,4}`  |
+| `{5,6,7,8}`  |
+| `{9,10,11}`  |
+
+### **Reassign**: removing a record from one group of matched records to another. 
+For example,
+| record_id | action | record_id_match| 
+|----------|-------|---------|
+|           7    | reassign |     2    |
+
+should result in:
+| project_record_ids|
+|------------|
+| `{1,2,3,4,7}`  |
+| `{5,6,8}`  |
+| `{9,10,11}`  |
+
+This can also be used to separate out a record into a stand-alone project. 
+For example,
+| record_id | action | record_id_match| 
+|----------|-------|---------|
+|           7    | reassign |     NULL    |
+
+should result in:
+| project_record_ids |
+|------------|
+| `{1,2,3,4}`  |
+| `{5,6,8}`  |
+| `{9,10,11}`  |
+| `{7}` |
+
+### **Combine**: Merging two, distinct groups of matched records. This means that they refer to the same project.
+For example,
+| record_id | action | record_id_match| 
+|----------|-------|---------|
+|           7    | combine |     2    |
+
+should result in:
+| project_record_ids |
+|------------|
+| `{1,2,3,4,5,6,7,8}`  |
+| `{9,10,11}`  |
