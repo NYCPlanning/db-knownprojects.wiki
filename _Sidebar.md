@@ -9,7 +9,7 @@
   + [corrections_project](https://github.com/NYCPlanning/db-knownprojects/wiki/Corrections:-Non-DOB-Records-to-Each-Other)
   + [corrections_dob_match](https://github.com/NYCPlanning/db-knownprojects/wiki/Corrections:-Project-to-DOB-Matching)
   + [corrections_main](https://github.com/NYCPlanning/db-knownprojects/wiki/KPDB-corrections-process)
-  + [corrections_zap](https://github.com/NYCPlanning/db-knownprojects/wiki/KPDB-corrections-process)
+  + [corrections_zap](https://github.com/NYCPlanning/db-knownprojects/wiki/Corrections:-ZAP-project-add-removal)
 
 + Source Specific Info
   + [ZAP Filters](https://github.com/NYCPlanning/db-knownprojects/wiki/ZAP-Filter)
