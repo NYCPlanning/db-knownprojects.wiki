@@ -2,8 +2,8 @@
 
 + [About](https://github.com/NYCPlanning/db-knownprojects/wiki)
 + Table Definitions
-  + [KPDB Schema](https://github.com/NYCPlanning/db-knownprojects/wiki/KPDB-Schema)
-  + [Planner-added Projects Schema](https://github.com/NYCPlanning/db-knownprojects/wiki/Planner-added-projects-table-schema)
+  + [KPDB (dcp_knownprojects)](https://github.com/NYCPlanning/db-knownprojects/wiki/KPDB-Schema)
+  + [Planner Added Projects (dcp_planneradded)](https://github.com/NYCPlanning/db-knownprojects/wiki/Planner-added-projects-table-schema)
 + Corrections Processes:
   + [corrections_project](https://github.com/NYCPlanning/db-knownprojects/wiki/Corrections:-Non-DOB-Records-to-Each-Other)
   + [corrections_dob_match](https://github.com/NYCPlanning/db-knownprojects/wiki/Corrections:-Project-to-DOB-Matching)
