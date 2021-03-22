@@ -2,9 +2,9 @@ Sometimes source data will be incorrect or incomplete.  Before publishing KPDB, 
 
 # Table of Content
 
-+ [Corrections Table](#correction-table)
-  + [Corrections Table Schema](#table-schema)
-  + [Type of Corrections](#types-of-corrections)
++ [Corrections Table](#correction-table---corrections_maincsv)
+  + [Schema](#schema)
+  + [Types of Corrections](#types-of-corrections)
     + [Updating Existing Record](#update-the-value-of-an-existing-record)
     + [Removing a Record](#remove-a-record)
     + [Adding a Record](#add-a-record)
@@ -12,11 +12,11 @@ Sometimes source data will be incorrect or incomplete.  Before publishing KPDB, 
 + [Correcting geometries](#correcting-geometries)
 + [Incorporating the research](#incorporating-the-research)
 
-# Correction table
+# Correction table - `corrections_main.csv`
 
 Records are added to the Correction table to edit an attribute of an existing record.  The Correction table is also used to add records that were not initially included in the subset of data, exclude records, or group existing records into a project by modifying the `project_id`.  By capturing the old attribute value, it is easy to keep track of the original, pre-edited data.  Additionally, a value is only over written if the `old value` matches the current value for the specified field. Therefore, if the source data is updated between versions, erroneous corrections won't be applied.
 
-## Table schema
+## Schema
 
 record_id | field | old value | new value | editor | date | record_name | Notes
 -- | -- | -- | -- | -- | -- | -- | --
@@ -34,39 +34,28 @@ A value is incorrect or missing and you know the correct information, so you'd l
 record_id | field | old value | new value | editor | date | record_name | Notes
 -- | -- | -- | -- | -- | -- | -- | --
 P2015R0339| units_gross | 200 | 180 | baiyue| 4/20/2020| | some comments
-
-record_id | field | old value | new value | editor | date | record_name | Notes
--- | -- | -- | -- | -- | -- | -- | --
 P2015R0339| units_gross | | 180 | baiyue| 4/20/2020| | filling in missing unit count
 
 ### Remove a record
 
 You do not want the record to be included in KPDB or any clustering logic. 
+> Note: as of 2021, all zap add/removals should be recorded in `corrections_zap` instead of `corrections_main`
 
 record_id | field | old value | new value | editor | date | record_name | Notes
 -- | -- | -- | -- | -- | -- | -- | --
-P2015R0339| remove | | | baiyue| 4/20/2020| Stanley Avenue and Glen Avenue  | some comments
-
-### Add a record
-
-There's a record in the source data that didn't make its way into the final KPDB and you'd like to have it included.
-If you're adding a record during the third phase of manual research and the record should be part of a cluster, be sure to include the `project_id` in a separate corrections table row.
-
-record_id | field | old value | new value | editor | date | record_name | Notes
--- | -- | -- | -- | -- | -- | -- | --
-P2015R0339| add | | | baiyue| 4/20/2020| Stanley Avenue and Glen Avenue | some comments
+12123424| remove | | | baiyue| 4/20/2020| Stanley Avenue and Glen Avenue  | some comments
 
 ## Dependent variables
 
 Sometimes the value in one field is dependent on another value.  It's important to keep these dependencies in mind as you're updating values.  If you update a value that has a dependency, make sure you update the related variables so that things remain in sync, and columns stay logically consistent.
 
-Component | Dependencies
--- | --
-Phasing proportions | Date and status
+Component                     | Dependencies
+--                            | --
+Phasing proportions           | Date and status
 Units built within each phase | Phasing proportions
-Project ID | Geometry (for all records) and date (for DOB records)
-Units net | Units gross and Project ID
-Borough | Geometry
+Project ID                    | Geometry (for all records) and date (for DOB records)
+Units net                     | Units gross and Project ID
+Borough                       | Geometry
 
 # Planner-Added Projects
 
