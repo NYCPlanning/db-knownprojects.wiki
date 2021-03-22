@@ -5,10 +5,12 @@
   + [KPDB Schema](https://github.com/NYCPlanning/db-knownprojects/wiki/KPDB-Schema)
   + [Planner-added Projects Schema](https://github.com/NYCPlanning/db-knownprojects/wiki/Planner-added-projects-table-schema)
   + [Corrections Table Schema](https://github.com/NYCPlanning/db-knownprojects/wiki/KPDB-corrections-process#table-schema)
-+ [Creation Process](https://github.com/NYCPlanning/db-knownprojects/wiki/Build-Process)
-  + [(Cluster-1) Review](https://github.com/NYCPlanning/db-knownprojects/wiki/Cluster-review-process)
-  + [(Cluster-2) Review](https://github.com/NYCPlanning/db-knownprojects/wiki/DOB-review-process)
-  + [Corrections Research](https://github.com/NYCPlanning/db-knownprojects/wiki/KPDB-corrections-process)
++ Corrections Processes:
+  + [corrections_project](https://github.com/NYCPlanning/db-knownprojects/wiki/Corrections:-Non-DOB-Records-to-Each-Other)
+  + [corrections_dob_match](https://github.com/NYCPlanning/db-knownprojects/wiki/Corrections:-Project-to-DOB-Matching)
+  + [corrections_main](https://github.com/NYCPlanning/db-knownprojects/wiki/KPDB-corrections-process)
+  + [corrections_zap](https://github.com/NYCPlanning/db-knownprojects/wiki/KPDB-corrections-process)
+
 + Source Specific Info
   + [ZAP Filters](https://github.com/NYCPlanning/db-knownprojects/wiki/ZAP-Filter)
 + [Phasing Assumptions](https://github.com/NYCPlanning/db-knownprojects/wiki/Phasing-Assumptions)
