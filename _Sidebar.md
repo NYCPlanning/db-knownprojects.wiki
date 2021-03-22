@@ -9,8 +9,5 @@
   + [corrections_dob_match](https://github.com/NYCPlanning/db-knownprojects/wiki/Corrections:-Project-to-DOB-Matching)
   + [corrections_main](https://github.com/NYCPlanning/db-knownprojects/wiki/Corrections:-Main-Process)
   + [corrections_zap](https://github.com/NYCPlanning/db-knownprojects/wiki/Corrections:-ZAP-project-add-removal)
-
-+ Source Specific Info
-  + [ZAP Filters](https://github.com/NYCPlanning/db-knownprojects/wiki/ZAP-Filter)
 + [Phasing Assumptions](https://github.com/NYCPlanning/db-knownprojects/wiki/Phasing-Assumptions)
 + [Status Normalization](https://github.com/NYCPlanning/db-knownprojects/wiki/KPDB-status-normalization)
