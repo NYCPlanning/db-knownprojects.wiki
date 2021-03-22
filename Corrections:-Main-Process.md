@@ -1,27 +1,38 @@
-Sometimes source data will be incorrect or incomplete.  Before publishing KPDB, research teams conduct an extensive manual research effort to review, verify, and correct data. In this final phase of manual review, researchers review the KPDB in the final schema and provide corrections and additions via 3 tables.
+## Table of Content
 
-# Table of Content
-
-+ [Corrections Table](#correction-table---corrections_maincsv)
-  + [Schema](#schema)
-  + [Types of Corrections](#types-of-corrections)
-    + [Updating Existing Record](#update-the-value-of-an-existing-record)
-    + [Removing a Record](#remove-a-record)
-    + [Adding a Record](#add-a-record)
++ [About](#About)
++ [Schema](#schema---corrections_maincsv)
++ [Types of Corrections](#types-of-corrections)
+   + [Updating Existing Record](#update-the-value-of-an-existing-record)
+   + [Removing a Record](#remove-a-record)
+   + [Adding a Record](#add-a-record)
 + [Planner added Projects](#planner-added-projects)
 + [Correcting geometries](#correcting-geometries)
 + [Incorporating the research](#incorporating-the-research)
 
-# Correction table - `corrections_main.csv`
+## About
+Sometimes source data will be incorrect or incomplete.  Before publishing KPDB, research teams conduct an extensive manual research effort to review, verify, and correct data. In this final phase of manual review, researchers review the KPDB in the final schema and provide corrections and additions via 3 tables.
 
 Records are added to the Correction table to edit an attribute of an existing record.  The Correction table is also used to add records that were not initially included in the subset of data, exclude records, or group existing records into a project by modifying the `project_id`.  By capturing the old attribute value, it is easy to keep track of the original, pre-edited data.  Additionally, a value is only over written if the `old value` matches the current value for the specified field. Therefore, if the source data is updated between versions, erroneous corrections won't be applied.
 
-## Schema
+## Schema - `corrections_main.csv`
 
 record_id | field | old value | new value | editor | date | record_name | Notes
 -- | -- | -- | -- | -- | -- | -- | --
 Unique ID of the project | Field where the value needs to be updated | Value that needs to be changed | New value | Name of person who made the edit | Date the edit was made | Name of the record | Notes from the editor
 
+```sql
+CREATE TABLE corrections_main(
+    record_id text,
+    field text,
+    old_value text,
+    new_value text,
+    editor text,
+    date text,
+    record_name text,
+    notes text
+);
+```
 It is important that the editor input the `record_id`, field, and old value values **exactly** as they appear in KPDB, including any capitalization and special characters.  KPDB field names and descriptions can be found [here](https://github.com/NYCPlanning/db-knownprojects/wiki/KPDB-Schema). Additionally, record_id + field must be unique within the Correction table.  If there are instances where record id + field are not unique, we will not ingest the data.
 
 ## Types of Corrections
