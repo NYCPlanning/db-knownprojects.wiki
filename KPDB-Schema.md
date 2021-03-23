@@ -18,9 +18,8 @@ Field | Long form Name | Definition
 `after_10_years` | Units built after 10 years | The number of units that should be completed sometime after 10 years from this year
 `phasing_rationale` | Phasing assumption rational | The planner’s rationale for the timeline of a project
 `phasing_known` | Phasing: Assumed or Known | Boolean. True if the phasing assumptions are known
-`nycha` | NYCHA | Boolean. True if this is a NYCHA project
-`gq` | Group Quarters | Boolean. True if this is a Group Quarters project
-`senior_housing` | Senior Housing | Boolean. True if this is a Senior Housing project
-`assisted_living` | Assisted Living | Boolean. True if this is an Assisted Living project
+`nycha` | NYCHA | Boolean. True if this is at least partially a NYCHA project
+`classb` | Group Quarters | Boolean. True if this a project with Class B units (can be partial)
+`senior_housing` | Senior Housing | Boolean. True if this is at least partially a Senior Housing project
 `inactive` | Inactive | Flag to indicate if the project is inactive or not. If we do not include DOB inactive jobs we will exclude this field
 `geom`| geometry | geometry(Geometry,4326)
