@@ -56,6 +56,33 @@ should result in:
 | `{9,10,11}`  |
 | `{7}` |
 
+This action can also reassign multiple record_ids from a given project simultaneously. 
+For example,
+| record_id | action | record_id_match| 
+|----------|-------|---------|
+|           7, 8    | reassign |     2    |
+
+should result in:
+| project_record_ids|
+|------------|
+| `{1,2,3,4,7,8}`  |
+| `{5,6}`  |
+| `{9,10,11}`  |
+
+If record_id_match is NULL, can also be used to separate out multiple records into a stand-alone project. 
+For example,
+| record_id | action | record_id_match| 
+|----------|-------|---------|
+|           7, 8    | reassign |     NULL    |
+
+should result in:
+| project_record_ids |
+|------------|
+| `{1,2,3,4}`  |
+| `{5,6}`  |
+| `{9,10,11}`  |
+| `{7,8}` |
+
 ### **Combine**: Merging two, distinct groups of matched records. This means that they refer to the same project.
 For example,
 | record_id | action | record_id_match| 
