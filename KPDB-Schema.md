@@ -19,7 +19,7 @@ Field | Long form Name | Definition
 `phasing_rationale` | Phasing assumption rational | The planner’s rationale for the timeline of a project
 `phasing_known` | Phasing: Assumed or Known | Boolean. True if the phasing assumptions are known
 `nycha` | NYCHA | Boolean. True if this is at least partially a NYCHA project
-`classb` | Group Quarters | Boolean. True if this a project with Class B units (can be partial)
+`classb` | Group Quarters | Boolean. True if this is a project with Class B units (can be partial)
 `senior_housing` | Senior Housing | Boolean. True if this is at least partially a Senior Housing project
 `inactive` | Inactive | Flag to indicate if the project is inactive or not. If we do not include DOB inactive jobs we will exclude this field
 `geom`| geometry | geometry(Geometry,4326)
