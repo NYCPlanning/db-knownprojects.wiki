@@ -6,18 +6,20 @@ This is the process to identify related projects from different source tables us
 ### Expected corrections file format
 | record_id | action | record_id_match| 
 |----------|-------|---------|
-|          9    | reassign | 2 |
+|          9    | reassign | 11 |
 |           7    | reassign |     NULL    |
-|          8    | combine  | 3 |
+|          8    | combine  | 12 |
+| 3, 4         | reassign | NULL |
+| 1, 2         | reassign | 10 |
 
 ### Schema
 | Field | Value | 
 |----------|-------|
-| record_id| target record_id|
-| action   | `combine`/`reassign`/`NULL` |
-|record_id_match| a record_id from another group of records to apply the action on|
+| record_id| record_id or comma-separated list of record_ids to get reassigned or combined with other record_ids|
+| action   | `combine`/`reassign` |
+|record_id_match| any record_id from the group that you want to either combine with/reassign to (can be `NULL`)|
 
-> Note: if action is `NULL`(leave as blank in csv or excel), it's indicating that we will create a new stand-alone project
+> Note: if record_id_match is `NULL`(leave as blank in csv or excel), it's indicating that we will create a new stand-alone project
 
 ## How does it work?
 ### Example of matched records (`_project_record_ids` table):
