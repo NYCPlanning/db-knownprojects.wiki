@@ -15,9 +15,9 @@ This is the process to identify related projects from different source tables us
 ### Schema
 | Field | Value | 
 |----------|-------|
-| record_id| record_id or comma-separated list of record_ids to get reassigned or combined with other record_ids|
+| record_id| record_id or comma-separated list of record_ids to get reassigned to or combined with another project|
 | action   | `combine`/`reassign` |
-|record_id_match| any record_id from the group that you want to either combine with/reassign to (can be `NULL`)|
+|record_id_match| any record_id from the project that you want to either combine with or reassign to (can be `NULL`)|
 
 > Note: if record_id_match is `NULL`(leave as blank in csv or excel), it's indicating that we will create a new stand-alone project
 
