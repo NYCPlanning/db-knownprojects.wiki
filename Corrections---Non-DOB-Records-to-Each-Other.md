@@ -35,7 +35,7 @@ For example,
 |----------|-------|---------|
 |           7    | reassign |     2    |
 
-should result in:
+results in:
 | project_record_ids|
 |------------|
 | `{1,2,3,4,7}`  |
@@ -48,7 +48,7 @@ For example,
 |----------|-------|---------|
 |           7    | reassign |     NULL    |
 
-should result in:
+results in:
 | project_record_ids |
 |------------|
 | `{1,2,3,4}`  |
@@ -62,7 +62,7 @@ For example,
 |----------|-------|---------|
 |           7, 8    | reassign |     2    |
 
-should result in:
+results in:
 | project_record_ids|
 |------------|
 | `{1,2,3,4,7,8}`  |
@@ -75,7 +75,7 @@ For example,
 |----------|-------|---------|
 |           7, 8    | reassign |     NULL    |
 
-should result in:
+results in:
 | project_record_ids |
 |------------|
 | `{1,2,3,4}`  |
@@ -89,7 +89,7 @@ For example,
 |----------|-------|---------|
 |           7    | combine |     2    |
 
-should result in:
+results in:
 | project_record_ids |
 |------------|
 | `{1,2,3,4,5,6,7,8}`  |
