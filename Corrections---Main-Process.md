@@ -70,12 +70,6 @@ Gross units | Net units, counts of units in each phase |
 
 > NOTE: If a geometry correction results in a new overlap between records, the default assumption is that these records are part of the same project. If you correct a geometry in a way that causes an overlap, but the record refers to a different project than the overlapping records, you will need to account for this exception in the corrections_project table. For example, let's say you modify geometry in a way that causes an overlap, but the record getting the new geometry is actually a stand-alone project. You would add a row to corrections_project where `record_id` is the record with the new geometry, `action` is `reassign`, and `record_id_match` is `NULL`.
 
-# Planner-Added Projects
-
-There are instances when a Planner knows about a future housing project that is not captured in any of the input sources.  When this happens, a record is created within the Planner-Added Projects table.  The layout of the Planner-Added Projects table is outlined [here](https://github.com/NYCPlanning/db-knownprojects/wiki/Planner-added-projects-table-schema). It is important that the `record_id` is unique throughout the table. If there is a corresponding geometry in the geometry corrections shapefile (see the next section for description), make sure that the geometry record and the Planner-Added Projects record have the same `record_id` so we can link them.  Additionally, it is important that every relevant component is filled out for a record.
-
-Only new records should be added to and edited within the Planner-Added Projects table.  Planner-Added Project records that are already within KPDB should be considered as "locked in."  Edits to these existing records should be done in the manual corrections table.  Only new records in the Planner-Added Projects table will be appended to the final KPDB.
-
 # Correcting geometries
 
 If the spatial data for a record is incorrect or missing, you can correct or create the geometry by supplying a shapefile.  The shapefile should have two components: `record_id` and corrected geometry.
