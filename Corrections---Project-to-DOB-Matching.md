@@ -1,7 +1,7 @@
 ## Overview:
 This is the process to identify related DOB records to other projects from different source tables using spatial-overlap.
 
-Note: Neighborhood Study Rezoning Commitments and Future Neighborhood Studies are excluded from this process and will be added later
+> Note: `Neighborhood Study Rezoning Commitments` and `Future Neighborhood Studies` are excluded from this process and will be added later
 
 ### Expected corrections file format
 | record_id | action | record_id_dob | 
