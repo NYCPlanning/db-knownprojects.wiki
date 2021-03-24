@@ -25,7 +25,7 @@ For example,
 |----------|-------|---------|
 |           1    |  remove | 12345    | 
 
-should result in:
+results in:
 record_id | project_record_ids | record_id_dob
 ----------| ---------------- | -------
 4 | {4, 5} | 12345 
@@ -37,7 +37,7 @@ For example,
 |----------|-------|---------|
 |           1    |  add | 54321    | 
 
-should result in:
+results in:
 record_id | project_record_ids | record_id_dob
 ----------|  ---------------- | -------
 1 |  {1,2,3} | 12345 
