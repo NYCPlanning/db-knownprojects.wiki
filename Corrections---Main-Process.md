@@ -65,7 +65,7 @@ Corrected fields | Fields affected downstream | Related fields that **aren't** a
 Date | | Phasing proportions
 Status | | Phasing proportions
 Phasing proportions | Counts of units in each phase | 
-Geometry | Assignment of record to a project (see note) | 
+Geometry | Assignment of record to a project (see note), borough | 
 Gross units | Net units, counts of units in each phase | 
 
 > NOTE: If a geometry correction results in a new overlap between records, the default assumption is that these records are part of the same project. If you correct a geometry in a way that causes an overlap, but the record refers to a different project than the overlapping records, you will need to account for this exception in the corrections_project table. For example, let's say you modify geometry in a way that causes an overlap, but the record getting the new geometry is actually a stand-alone project. You would add a row to corrections_project where `record_id` is the record with the new geometry, `action` is `reassign`, and `record_id_match` is `NULL`.
@@ -86,9 +86,11 @@ The geometry from this file will overwrite the geometry of the record with a mat
 
 # Incorporating the research
 
-After the research is complete and the three tables are returned to Data Engineering, we will:
+After the research is complete and the three tables are returned to Data Engineering, we will rerun the KPDB build-process with the new corrections data. This will:
 
-1) Append the planner added projects to the KPDB
-2) Remove and add records based on records in the Correction table
-3) Apply the new values and geometries from the Correction table and shapefile  
-4) Rerun the units_net calculation based on new units_gross and project ID values
+1) Include any new planner-added projects
+2) Remove any records flagged as "remove"
+3) Apply the new values and geometries from the correction table and shapefile  
+4) In cases where the geometries changed in a way that creates overlaps, reassign records to the same project as overlapping records unless otherwise specified in `corrections_project`
+5) Calculate borough field based on corrected geometries 
+4) Rerun the units_net calculation based on corrected units_gross and corrected project assignments
