@@ -58,15 +58,17 @@ record_id | field | old value | new value | editor | date | record_name | Notes
 
 ## Dependent variables
 
-Sometimes the value in one field is dependent on another value.  It's important to keep these dependencies in mind as you're updating values.  If you update a value that has a dependency, make sure you update the related variables so that things remain in sync, and columns stay logically consistent.
+Sometimes the value in one field is dependent on another value.  It's important to keep these dependencies in mind as you're updating values. For related fields that aren't automatically adjusted, you will want to also provide corrections to these fields so that they're in-sync.
 
-Component                     | Dependencies
---                            | --
-Phasing proportions           | Date and status
-Units built within each phase | Phasing proportions
-Project ID                    | Geometry (for all records) and date (for DOB records)
-Units net                     | Units gross and Project ID
-Borough                       | Geometry
+Corrected fields | Fields affected downstream | Related fields that **aren't** automatically adjusted
+--|--|--
+Date | | Phasing proportions
+Status | | Phasing proportions
+Phasing proportions | Counts of units in each phase | 
+Geometry | Assignment of record to a project (see note) | 
+Gross units | Net units, counts of units in each phase | 
+
+> NOTE: If a geometry correction results in a new overlap between records, the default assumption is that these records are part of the same project. If you correct a geometry in a way that causes an overlap, but the record refers to a different project than the overlapping records, you will need to account for this exception in the corrections_project table. For example, let's say you modify geometry in a way that causes an overlap, but the record getting the new geometry is actually a stand-alone project. You would add a row to corrections_project where `record_id` is the record with the new geometry, `action` is `reassign`, and `record_id_match` is `NULL`.
 
 # Planner-Added Projects
 
