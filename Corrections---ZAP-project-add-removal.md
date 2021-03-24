@@ -26,6 +26,6 @@ CREATE TABLE corrections_zap (
 1. If a record as `add` as `action` in `corrections_zap`, then definitely add (include) this record in KPDB
 2. If a record as `remove` as `action` in `corrections_zap`, then definitely remove (exclude) this record in KPDB
 3. If a record is not included in `corrections_zap`, then only add this record if it satisfies:
-  - `flag_year=1`
+  - `flag_year=1` AND
   - `flag_status=1`
 
