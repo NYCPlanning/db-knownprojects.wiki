@@ -89,7 +89,7 @@ After the research is complete and the five tables are returned to Data Engineer
 2) Remove any records flagged as "remove" in either `corrections_main` or `corrections_zap`
 3) Apply the new values and geometries from `corrections_main` and shapefile  
 4) Identify projects by finding overlapping non-DOB records, then making adjustments to the lists of overlapping records using `corrections_project`. In cases where the geometries got corrected in a way that creates overlaps, we reassign records to the same project as overlapping records unless otherwise specified in `corrections_project`
-5) Identify overlaps between DOB records and non-DOB records, then use `corrections_dob_match` to assign these DOB records to projects. DOB records will get assigned to a project if a match is not flagged as `remove` in `corrections_dob_match`, or if a new match is specified as an `add` in `corrections_dob`.
+5) Identify overlaps between DOB records and non-DOB records, then use `corrections_dob_match` to assign these DOB records to projects. DOB records will get assigned to a project if a match is not flagged as `remove` in `corrections_dob_match`, or if a new match is specified as an `add` in `corrections_dob_match`.
 6) Calculate borough field based on corrected geometries.
 7) Run the units_net calculation based on corrected units_gross and corrected project assignments.
 8) Overwrite units_net calculation using any records in `corrections_main` where `field = 'units_net'`
