@@ -33,11 +33,11 @@ CREATE TABLE corrections_main(
     notes text
 );
 ```
-It is important that the editor input the `record_id`, field, and old value values **exactly** as they appear in KPDB, including any capitalization and special characters.  KPDB field names and descriptions can be found [here](https://github.com/NYCPlanning/db-knownprojects/wiki/KPDB-Schema). Additionally, record_id + field must be unique within the Correction table.  If there are instances where record id + field are not unique, we will not ingest the data.
+It is important that the editor input the `record_id`, field, and old value values **exactly** as they appear in KPDB, including any capitalization and special characters.  KPDB field names and descriptions can be found [here](https://github.com/NYCPlanning/db-knownprojects/wiki/KPDB-Schema). Additionally, record_id + field must be unique within the Correction table.  If there are instances where record_id + field are not unique, we will not ingest the data.
 
 ## Types of Corrections
 
-Below describes what types of corrections can be made via the Correction table, and gives an example of how to make each correction.  If you'd like to make a correction that is not described, please reach out to Data Engineering.
+Below describes what types of corrections can be made via the `corrections_main` table, and gives an example of how to make each correction.  If you'd like to make a correction that is not described, please reach out to Data Engineering.
 
 ### Update the value of an existing record
 
@@ -72,13 +72,13 @@ Gross units | Net units, counts of units in each phase |
 
 # Planner-Added Projects
 
-There are instances when a Planner knows about a future housing project that is not captured in any of the input sources.  When this happens, a record is created within the Planner-Added Projects table.  The layout of the Planner-Added Projects table is outlined [here](https://github.com/NYCPlanning/db-knownprojects/wiki/Planner-added-projects-table-schema). It is important that the Record ID is unique throughout the table. If there is a corresponding geometry in the Correcting geometries shapefile (see the next section for description), make sure that the geometry record and the Planner-Added Projects record have the same Record ID so we can link them.  Additionally, it is important that every relevant component is filled out for a record.
+There are instances when a Planner knows about a future housing project that is not captured in any of the input sources.  When this happens, a record is created within the Planner-Added Projects table.  The layout of the Planner-Added Projects table is outlined [here](https://github.com/NYCPlanning/db-knownprojects/wiki/Planner-added-projects-table-schema). It is important that the `record_id` is unique throughout the table. If there is a corresponding geometry in the geometry corrections shapefile (see the next section for description), make sure that the geometry record and the Planner-Added Projects record have the same `record_id` so we can link them.  Additionally, it is important that every relevant component is filled out for a record.
 
 Only new records should be added to and edited within the Planner-Added Projects table.  Planner-Added Project records that are already within KPDB should be considered as "locked in."  Edits to these existing records should be done in the manual corrections table.  Only new records in the Planner-Added Projects table will be appended to the final KPDB.
 
 # Correcting geometries
 
-If the spatial data for a record is incorrect or missing, you can correct or create the geometry by supplying a shapefile.  The shapefile should have two components: Record ID and corrected geometry.
+If the spatial data for a record is incorrect or missing, you can correct or create the geometry by supplying a shapefile.  The shapefile should have two components: `record_id` and corrected geometry.
 
 There are several tools that you can use to create this shapefile, including: [geojson.io](http://geojson.io/#map=2/20.0/0.0), [Carto](https://carto.com/help/tutorials/creating-an-empty-dataset/), and [ArcMap](https://desktop.arcgis.com/en/arcmap/10.6/manage-data/shapefiles/creating-a-new-shapefile.htm).
 
