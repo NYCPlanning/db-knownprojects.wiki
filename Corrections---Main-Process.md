@@ -92,5 +92,3 @@ After the research is complete and the three tables are returned to Data Enginee
 2) Remove and add records based on records in the Correction table
 3) Apply the new values and geometries from the Correction table and shapefile  
 4) Rerun the units_net calculation based on new units_gross and project ID values
-
-**Please note that no spatial clustering is done after the third phase of research. To assign records to a specific project, the reviewer must explicitly specify the project_id.**
