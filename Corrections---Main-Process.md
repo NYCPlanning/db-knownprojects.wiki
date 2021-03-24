@@ -82,7 +82,7 @@ If the spatial data for a record is incorrect or missing, you can correct or cre
 
 There are several tools that you can use to create this shapefile, including: [geojson.io](http://geojson.io/#map=2/20.0/0.0), [Carto](https://carto.com/help/tutorials/creating-an-empty-dataset/), and [ArcMap](https://desktop.arcgis.com/en/arcmap/10.6/manage-data/shapefiles/creating-a-new-shapefile.htm).
 
-The geometry from this file will overwrite the geometry of the record with a matching record ID in the original file, *regardless of if the geometry has changed in the source data between versions*.  If, after editing the geometry of a record, the record should be assigned to a project with overlapping records, don't forget to add the correct Project ID to the Correction table. In these cases, you would be adding a row to the corrections table where `field` is `project_id`.
+The geometry from this file will overwrite the geometry of the record with a matching `record_id` in the original file, *regardless of if the geometry has changed in the source data between versions*.  If, after editing the geometry of a record, the record should **NOT** be assigned to the same project as overlapping records, do not forget to specify this exception in `corrections_project`.
 
 # Incorporating the research
 
