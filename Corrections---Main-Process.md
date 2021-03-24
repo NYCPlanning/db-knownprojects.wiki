@@ -90,7 +90,7 @@ After the research is complete and the three tables are returned to Data Enginee
 
 1) Include any new planner-added projects
 2) Remove any records flagged as "remove"
-3) Apply the new values and geometries from the correction table and shapefile  
+3) Apply the new values and geometries from `corrections_main` and shapefile  
 4) In cases where the geometries changed in a way that creates overlaps, reassign records to the same project as overlapping records unless otherwise specified in `corrections_project`
 5) Calculate borough field based on corrected geometries 
-4) Rerun the units_net calculation based on corrected units_gross and corrected project assignments
+6) Rerun the units_net calculation based on corrected units_gross and corrected project assignments
