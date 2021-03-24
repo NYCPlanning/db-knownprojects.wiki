@@ -88,9 +88,12 @@ The geometry from this file will overwrite the geometry of the record with a mat
 
 After the research is complete and the three tables are returned to Data Engineering, we will rerun the KPDB build-process with the new corrections data. This will:
 
-1) Include any new planner-added projects
-2) Remove any records flagged as "remove"
+1) Include any new planner-added projects or ZAP projects newly flagged as `add` in `corrections_zap`
+2) Remove any records flagged as "remove" in either `corrections_main` or `corrections_zap`
 3) Apply the new values and geometries from `corrections_main` and shapefile  
-4) In cases where the geometries changed in a way that creates overlaps, reassign records to the same project as overlapping records unless otherwise specified in `corrections_project`
-5) Calculate borough field based on corrected geometries 
-6) Rerun the units_net calculation based on corrected units_gross and corrected project assignments
+4) Identify projects by finding overlapping non-DOB records, then making adjustments to the lists of overlapping records using `corrections_project`. In cases where the geometries got corrected in a way that creates overlaps, we reassign records to the same project as overlapping records unless otherwise specified in `corrections_project`
+5) Identify overlaps between DOB records and non-DOB records, then use `corrections_dob` to assign these DOB records to projects. DOB records will get assigned to a project if a match is not flagged as `remove` in `corrections_dob`, or if a new match is specified as an `add` in `corrections_dob`.
+6) Calculate borough field based on corrected geometries.
+7) Run the units_net calculation based on corrected units_gross and corrected project assignments.
+8) Overwrite units_net calculation using any records in `corrections_main` where `field = 'units_net'`
+9) Calculate the phased units by multiplying the corrected phasing proportions with the corrected units net.
