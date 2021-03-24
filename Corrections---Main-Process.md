@@ -11,7 +11,7 @@
 + [Incorporating the research](#incorporating-the-research)
 
 ## About
-Sometimes source data will be incorrect or incomplete.  Before publishing KPDB, research teams conduct an extensive manual research effort to review, verify, and correct data. In this final phase of manual review, researchers review the KPDB in the final schema and provide corrections and additions via 3 tables.
+Sometimes source data will be incorrect or incomplete.  Before publishing KPDB, research teams conduct an extensive manual research effort to review, verify, and correct data. 
 
 Records are added to the Correction table to edit an attribute of an existing record.  The `corrections_main` table is also used to to exclude records. By capturing the old attribute value, it is easy to keep track of the original, pre-edited data.  Additionally, a value is only overwritten if the `old value` matches the current value for the specified field. Therefore, if the source data is updated between versions, erroneous corrections won't be applied.
 
