@@ -81,7 +81,7 @@ The table `corrections_main` is just one of the five research tables. For comple
 + [`corrections_zap`](https://github.com/NYCPlanning/db-knownprojects/wiki/Corrections---ZAP-project-add-removal)
 + [`corrections_project`](https://github.com/NYCPlanning/db-knownprojects/wiki/Corrections---Non-DOB-Records-to-Each-Other)
 + [`corrections_dob`](https://github.com/NYCPlanning/db-knownprojects/wiki/Corrections---Project-to-DOB-Matching)
-+ [Planner-added projects](https://github.com/NYCPlanning/db-knownprojects/wiki/Planner-added-projects-table-schema)
++ [Planner-added projects](https://github.com/NYCPlanning/db-knownprojects/wiki/Planner-added-projects-table-schema-&-instructions)
 
 After the research is complete and the five tables are returned to Data Engineering, we will rerun the KPDB build-process with the new corrections data. This will:
 
