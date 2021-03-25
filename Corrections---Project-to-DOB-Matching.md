@@ -40,17 +40,19 @@ You will resolve all cases where `dob_multimatch = 1` through the `corrections_d
 |           1    |  remove |  12345    | 
 
 ### Functions to apply corrections
-Example matches
+In the following example, the DOB record with ID 12345 matched with two different projects. One project consists of non-DOB records with IDs 1, 2, and 3. The second project consists of non-DOB records with IDs 4 and 5.
+
 record_id | project_record_ids | record_id_dob 
 ---------- | ---------------- | -------
 1 |  {1,2,3} | 12345 
 2 | {1,2,3} | 12345 
 3 | {1,2,3} | 12345 
-4 | {4, 5} | 12345 
-5 | {4, 5} | 12345 
+4 | {4,5} | 12345 
+5 | {4,5} | 12345 
 
 **Remove a match**: A DOB record matched with a verified group of non-DOB records, but they are not referring to the same project.
-For example,
+If the DOB record with ID 12345 should be part of the same project as the non-DOB records with 4 and 5 (and not the one with IDs 1, 2, and 3) you would specify that by removing the incorrect match. You would do so with a correction that looks like:
+
 | record_id | action | record_id_dob | 
 |----------|-------|---------|
 |           1    |  remove | 12345    | 
