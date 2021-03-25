@@ -1,6 +1,8 @@
 ## Overview:
 There are two kinds of reviews that we are asking you to do in this phase. The `review_dob` table contains every match we found between a DOB record and a non-DOB record (or a project containing multiple non-DOB records). These matches are based on where a DOB record's BBL geometry overlaps with the non-DOB record geometry, as long as the dates are close enough.
 
+> Note: `Neighborhood Study Rezoning Commitments` and `Future Neighborhood Studies` are excluded from this process and will be added later
+
 Sometimes, a DOB record will spatially overlap with only one thing. In this case, we can *assume* that this match is accurate and move forward with the unit adjustments. In these cases, we set `project_has_dob_multi` to 0. Because we're still developing our workflow, though, we don't want to make too many assumptions. That is why we are including these matches for you to verify.
 
 In other cases, a DOB record will spatially overlap with **more than one** non-DOB record or verified project. In these cases, we cannot make any assumptions about how to automatically count up the units, since we don't know which match is the accurate one (remember that a DOB record cannot accurately match with more than one project). Because there is no automated way for us to move forward, we all projects with `project_has_dob_multi = 1` needs review. In these cases, we need you to do more than verify that the match we found is correct. We need you to tell us *which* of the matches is correct, and which are incorrect.
@@ -26,7 +28,10 @@ WHERE dob_multimatch = 1
 ```
 
 
-> Note: `Neighborhood Study Rezoning Commitments` and `Future Neighborhood Studies` are excluded from this process and will be added later
+### Corrections table format and instructions
+
+You will resolve all cases where `dob_multimatch = 1` through the `corrections_dob` table. 
+
 
 ### Expected corrections file format
 | record_id | action | record_id_dob | 
