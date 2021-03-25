@@ -51,6 +51,7 @@ record_id | project_record_ids | record_id_dob
 5 | {4,5} | 12345 
 
 **Remove a match**: A DOB record matched with a verified group of non-DOB records, but they are not referring to the same project.
+
 If the DOB record with ID 12345 should be part of the same project as the non-DOB records with 4 and 5 (and not the one with IDs 1, 2, and 3) you would specify that by removing the incorrect match. You would do so with a correction that looks like:
 
 | record_id | action | record_id_dob | 
@@ -64,6 +65,7 @@ record_id | project_record_ids | record_id_dob
 5 |  {4, 5} | 12345 
 
 **Add a match**: A DOB record did not match with a verified group of non-DOB records, but it is actually referring to the same project.
+
 If a DOB record does not overlap with a non-DOB record but they refer to the same project, you can also add a match. For example, if the DOB record with 54321 does not overlap with records 1, 2, and 3, but still refers to the same project, you would add a correction like:
 | record_id | action | record_id_dob | 
 |----------|-------|---------|
