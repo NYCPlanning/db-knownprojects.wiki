@@ -1,5 +1,30 @@
 ## Overview:
-This is the process to identify related DOB records to other projects from different source tables using spatial-overlap.
+There are two kinds of reviews that we are asking you to do in this phase. The `review_dob` table contains every match we found between a DOB record and a non-DOB record (or a project containing multiple non-DOB records). These matches are based on where a DOB record's BBL geometry overlaps with the non-DOB record geometry, as long as the dates are close enough.
+
+Sometimes, a DOB record will spatially overlap with only one thing. In this case, we can *assume* that this match is accurate and move forward with the unit adjustments. In these cases, we set `project_has_dob_multi` to 0. Because we're still developing our workflow, though, we don't want to make too many assumptions. That is why we are including these matches for you to verify.
+
+In other cases, a DOB record will spatially overlap with **more than one** non-DOB record or verified project. In these cases, we cannot make any assumptions about how to automatically count up the units, since we don't know which match is the accurate one (remember that a DOB record cannot accurately match with more than one project). Because there is no automated way for us to move forward, we all projects with `project_has_dob_multi = 1` needs review. In these cases, we need you to do more than verify that the match we found is correct. We need you to tell us *which* of the matches is correct, and which are incorrect.
+
+### The difference between `project_has_dob_multi` and `dob_multimatch`
+
+If a DOB record matched with more than one project,
+
++ **`project_has_dob_multi`** will be 1 for *all records in that project*. This is to make it easy for you to identify projects with conflicts. For example, the following query will identify every project that matched with a DOB record, but that DOB record also matched with a different project. This would give you the context you need to tell us which match is the correct one.
+
+```sql
+SELECT * FROM review_dob
+WHERE project_has_dob_multi = 1
+```
+
++ **`dob_multimatch`** will be 1 for *just the DOB record in that project*. Because the DOB records are the only one's you are changing, this is so you can easily identify where we need you to make edits. The following query would give you every DOB match, where the DOB record matched with more than one project. You should be editing every record returned by this query.
+
+It does not include the other records from the project, however, so refer to the previous query to get context information.
+
+```sql
+SELECT * FROM review_dob
+WHERE dob_multimatch = 1
+```
+
 
 > Note: `Neighborhood Study Rezoning Commitments` and `Future Neighborhood Studies` are excluded from this process and will be added later
 
