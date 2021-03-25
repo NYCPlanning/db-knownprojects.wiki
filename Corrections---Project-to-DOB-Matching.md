@@ -28,7 +28,7 @@ WHERE dob_multimatch = 1
 ```
 
 
-### Corrections table format and instructions
+## Corrections table format and instructions
 
 You will resolve all cases where `dob_multimatch = 1` through the `corrections_dob` table. 
 
