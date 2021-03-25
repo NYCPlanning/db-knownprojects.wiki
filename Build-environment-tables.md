@@ -23,15 +23,10 @@ DCP application data requires a lot more pre-processing than the other sources. 
 + **`dcp_projectactions`:**
 + **`dcp_projectbbls`:**
 
-## Manual review tables
-
-## Intermediate tables
-* **`combined`:** A combination of all project-level tables (those with the "_proj" suffix), excluding DOB records. This is the table that gets updated with the correct `sub_cluster_id` after the first round of manual review. Created in [combine.sql](https://github.com/NYCPlanning/db-knownprojects/blob/master/knownprojects_build/sql/combine.sql)
+## Review tables
+* **`combined`:** A combination of all project-level tables, excluding DOB records.
+* **`review_project`:** 
+* **`review_dob`:** 
 
 ## Output tables
-* **`kpdb.{VERSION}`:** This is version of KPDB that gets sent for final manual review. To create this table:
-     1. Table gets created in [resolve_clusters.py](https://github.com/NYCPlanning/db-knownprojects/blob/master/knownprojects_build/python/resolve_clusters.py), where `kpdb_gross.{VERSION}` undergoes unit deduplication.
-     2. Records from `dcp_n_study_future_proj` and `dcp_n_study_projected_proj` get appended in [add_remaining_n_study.sql](https://github.com/NYCPlanning/db-knownprojects/blob/master/knownprojects_build/sql/add_remaining_n_study.sql).
-     3. Phasing mapping from status fields and dates occurs in [phasing.sql](https://github.com/NYCPlanning/db-knownprojects/blob/master/knownprojects_build/sql/phasing.sql) and [phasing_counts.sql](https://github.com/NYCPlanning/db-knownprojects/blob/master/knownprojects_build/sql/phasing_counts.sql).
-     4. Status phrases get normalized in [normalize_status.sql](https://github.com/NYCPlanning/db-knownprojects/blob/master/knownprojects_build/sql/normalize_status.sql).
-     5. Boolean flags get populated in [assign_boolean.sql](https://github.com/NYCPlanning/db-knownprojects/blob/master/knownprojects_build/sql/assign_boolean.sql).
+* **`kpdb`:** Final output of KPDB 
