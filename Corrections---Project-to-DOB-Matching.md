@@ -39,7 +39,7 @@ You will resolve all cases where `dob_multimatch = 1` through the `corrections_d
 |           1    |  add  | 54321    | 
 |           1    |  remove |  12345    | 
 
-### Functions to apply corrections
+### Types of corrections
 In the following example, the DOB record with ID 12345 matched with two different projects. One project consists of non-DOB records with IDs 1, 2, and 3. The second project consists of non-DOB records with IDs 4 and 5.
 
 record_id | project_record_ids | record_id_dob 
