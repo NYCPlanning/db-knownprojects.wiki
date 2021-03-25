@@ -30,7 +30,7 @@ WHERE dob_multimatch = 1
 
 ## Corrections table format and instructions
 
-You will resolve all cases where `dob_multimatch = 1` through the `corrections_dob` table. 
+You will resolve all cases where `dob_multimatch = 1` through the `corrections_dob` table. In this table, you can either add or remove matches between a DOB record and a group of non-DOB records. As in the `corrections_project` table, you only need to specify one `record_id` from a group of `record_id`s that make up a project in order to either add or remove a match.
 
 
 ### Expected corrections file format
