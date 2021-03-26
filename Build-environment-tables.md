@@ -67,7 +67,7 @@ match review, and get excluded from the final KPDB output.
     }
     ```
 
-* **`_kpdb`:**
+* **`_kpdb`:** Contains all records from `combined` except for DOB records containing only class B units. Joined onto these records are the deduplicated `units_net` from `deduped_units`. This field gets multiplied by phasing proportions to calculate phased unit counts.
 
 ## Review tables
 * **`review_project`:** Contains records from `combined`, excluding those from sources DOB, Neighborhood Study Rezoning Commitments, and 
