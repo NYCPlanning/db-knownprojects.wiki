@@ -10,7 +10,7 @@ The following source tables are pre-processed and loaded from DigitalOcean. Raw 
 * **`dcp_n_study`:** Neighborhood study rezoning commitment input data
 * **`dcp_n_study_future`:** Input data for future neighborhood studies
 * **`dcp_n_study_projected`:** Input data for Neighborhood Study Projected Development Sites
-* **`dcp_planneradded`:** Contains projects manually identified by planners in pre-2020 versions of KPDB.
+* **`dcp_planneradded`:** Contains projects manually identified by planners. For more information, see the [planner-added project instructions](https://github.com/NYCPlanning/db-knownprojects/wiki/Planner-added-projects-table-schema-&-instructions).
 * **`edc_projects`:** EDC projected projects source data
 * **`esd_projects`:** Empire State Developments projected projects source data
 * **`hpd_pc`:** HPD projected closings source data
@@ -84,10 +84,11 @@ match review, and get excluded from the final KPDB output.
 * **`corrections_not_applied`:** Contains corrections from `corrections_main` that could not get applied, either because the field wasn't valid or the old_value did not match any existing records.
 
 ## Corrections tables
-* **`corrections_zap`:**
-* **`corrections_main`:**
-* **`corrections_project`:**
-* **`corrections_dob`:**
+These are downloaded from the private repo [db-knownprojects-data](https://github.com/NYCPlanning/db-knownprojects-data)
+* **`corrections_zap`:** Corrections table for adding and removing ZAP records from KPDB. This gets downloaded from the For more information, see the [ZAP review instructions](https://github.com/NYCPlanning/db-knownprojects/wiki/Corrections---ZAP-project-add-removal).
+* **`corrections_main`:** Corrections table for modifying any value other than `units_net`. This table is intended for all corrections that do not rely on the relationships between records. For more information, see [main review instructions](https://github.com/NYCPlanning/db-knownprojects/wiki/Corrections---Main-Process).
+* **`corrections_project`:** Corrections table for modifying which records refer to the same project. The default is to assume that spatially overlapping records refer to the same project. For more information, see the [project review instructions](https://github.com/NYCPlanning/db-knownprojects/wiki/Corrections---Non-DOB-Records-to-Each-Other).
+* **`corrections_dob`:** Corrections table either adding or removing matches between DOB and non-DOB records. This table is necessary because a DOB record cannot be associated with more than one project. For more information, see the [DOB review instructions](https://github.com/NYCPlanning/db-knownprojects/wiki/Corrections---Project-to-DOB-Matching).
 
 ## Output tables
 * **`kpdb`:** Final output of KPDB, created in [_export.sql](https://github.com/NYCPlanning/db-knownprojects/blob/dev/knownprojects_build/sql/_export.sql). Only difference from `_kpdb` is which fields are included.
