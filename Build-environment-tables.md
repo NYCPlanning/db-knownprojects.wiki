@@ -45,7 +45,13 @@ match review, and get excluded from the final KPDB output.
     included, as units from these sources do not deduplicate with other sources. The table is initially created in [_project_record_ids.sql](https://github.com/NYCPlanning/db-knownprojects/blob/dev/knownprojects_build/sql/_project_record_ids.sql). If there are corrections in `corrections_project`, these get applied to move `record_ids` between projects after the 
     initial identification of spatial overlaps in [correct_projects.sql](https://github.com/NYCPlanning/db-knownprojects/blob/dev/knownprojects_build/sql/correct_projects.sql). This table then gets used to create `review_project` (see 
     below) for review. 
-* **`project_record_ids`:**
+* **`project_record_ids`:** This is the final table of `project_record_ids`. It includes everything in `_project_record_ids`, with DOB records 
+    added. The `dcp_housing` `record_ids` get added to the arrays in `_project_record_ids`,
+    as long as they haven't been tagged for removal in `corrections_dob`. Additional DOB to non-DOB matches get added if they're flagged as 
+    `add` in the `correction_dob` table. This table also includes stand-alone projects (an array consisting of a single `record_id`). These 
+    include `dcp_housing` records and `combined` records that did not match with other records in the two stages of identifying 
+    spatial overlaps.
+
 * **`deduped_units`:**
 * **`_kpdb`:**
 
