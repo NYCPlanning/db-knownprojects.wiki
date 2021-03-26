@@ -38,13 +38,21 @@ match review, and get excluded from the final KPDB output.
     ID, the `record_id` gets assigned from a hash of the `uids` in `record_id_input`.
     This table contains standardized of statuses, initial phasing assumptions,
     and boolean flags. Created in [combine.sql](https://github.com/NYCPlanning/db-knownprojects/blob/dev/knownprojects_build/sql/combine.sql).
-* **`_project_record_ids`:**
+* **`_project_record_ids`:** This is the initial table of project inputs (groups of record_ids that refer to the
+    same project). They are identified by finding spatial overlaps between non-DOB records,
+    forming arrays of individual `record_ids`, called
+    `project_record_ids`. Two of the neighborhood study sources are not
+    included, as units from these sources do not deduplicate with other sources. This table then gets used to create `review_project` (see 
+    below) for review.
 * **`project_record_ids`:**
 * **`deduped_units`:**
 * **`_kpdb`:**
 
 ## Review tables
-* **`review_project`:** 
+* **`review_project`:** Contains records from `combined`, excluding those from sources DOB, Neighborhood Study Rezoning Commitments, and 
+    Future Neighborhood Studies. Joined onto these records are the `project_record_ids` identified in the table `_project_record_ids`. This 
+    table has a boolean flag indicating cases where records are part of a multi-record project (identified from spatial overlap). Also 
+    includes a boolean flag indicating missing geometry. This is because geometries to not get exported in the CSV versions of this table.
 * **`review_dob`:** 
 * **`corrections_applied`:**
 * **`corrections_not_applied`:**
