@@ -42,9 +42,9 @@ match review, and get excluded from the final KPDB output.
     same project). They are identified by finding spatial overlaps between non-DOB records,
     forming arrays of individual `record_ids`, called
     `project_record_ids`. Two of the neighborhood study sources are not
-    included, as units from these sources do not deduplicate with other sources. This table then gets used to create `review_project` (see 
-    below) for review. If there are corrections in `corrections_project`, these get applied to move `record_ids` between projects after the 
-    initial identification of spatial overlaps.
+    included, as units from these sources do not deduplicate with other sources. The table is initially created in [_project_record_ids.sql](https://github.com/NYCPlanning/db-knownprojects/blob/dev/knownprojects_build/sql/_project_record_ids.sql). If there are corrections in `corrections_project`, these get applied to move `record_ids` between projects after the 
+    initial identification of spatial overlaps in [correct_projects.sql](https://github.com/NYCPlanning/db-knownprojects/blob/dev/knownprojects_build/sql/correct_projects.sql). This table then gets used to create `review_project` (see 
+    below) for review. 
 * **`project_record_ids`:**
 * **`deduped_units`:**
 * **`_kpdb`:**
