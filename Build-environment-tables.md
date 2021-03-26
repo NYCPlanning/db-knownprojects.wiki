@@ -38,6 +38,10 @@ match review, and get excluded from the final KPDB output.
     ID, the `record_id` gets assigned from a hash of the `uids` in `record_id_input`.
     This table contains standardized of statuses, initial phasing assumptions,
     and boolean flags. Created in [combine.sql](https://github.com/NYCPlanning/db-knownprojects/blob/dev/knownprojects_build/sql/combine.sql).
+* **`_project_record_ids`:**
+* **`project_record_ids`:**
+* **`deduped_units`:**
+* **`_kpdb`:**
 
 ## Review tables
 * **`review_project`:** 
