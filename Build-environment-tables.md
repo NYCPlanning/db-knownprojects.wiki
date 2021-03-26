@@ -50,7 +50,7 @@ match review, and get excluded from the final KPDB output.
     as long as they haven't been tagged for removal in `corrections_dob`. Additional DOB to non-DOB matches get added if they're flagged as 
     `add` in the `correction_dob` table. This table also includes stand-alone projects (an array consisting of a single `record_id`). These 
     include `dcp_housing` records and `combined` records that did not match with other records in the two stages of identifying 
-    spatial overlaps.
+    spatial overlaps. Created in [project_record_ids.sql](https://github.com/NYCPlanning/db-knownprojects/blob/dev/knownprojects_build/sql/project_record_ids.sql)
 
 * **`deduped_units`:** This table contains results from the automatic deduplication of units in [dedup_units.py](https://github.com/NYCPlanning/db-knownprojects/blob/dev/knownprojects_build/python/dedup_units.py). Units get subtracted within a project based on the following hierarchy, where units from lower-number sources get subtracted from units with higher-number sources.
    ```
