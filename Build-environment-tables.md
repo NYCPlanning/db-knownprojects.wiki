@@ -73,7 +73,8 @@ match review, and get excluded from the final KPDB output.
 * **`review_project`:** Contains records from `combined`, excluding those from sources DOB, Neighborhood Study Rezoning Commitments, and 
     Future Neighborhood Studies. Joined onto these records are the `project_record_ids` identified in the table `_project_record_ids`. This 
     table has a boolean flag indicating cases where records are part of a multi-record project (identified from spatial overlap). Also 
-    includes a boolean flag indicating missing geometry. This is because geometries to not get exported in the CSV versions of this table.
+    includes a boolean flag indicating missing geometry. This is because geometries to not get exported in the CSV versions of this table. 
+    Created in [review_project.sql](https://github.com/NYCPlanning/db-knownprojects/blob/dev/knownprojects_build/sql/review_project.sql).
 * **`review_dob`:** 
 * **`corrections_applied`:**
 * **`corrections_not_applied`:**
