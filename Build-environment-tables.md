@@ -46,6 +46,14 @@ match review, and get excluded from the final KPDB output.
 ## Review tables
 * **`review_project`:** 
 * **`review_dob`:** 
+* **`corrections_applied`:**
+* **`corrections_not_applied`:**
+
+## Corrections tables
+* **`corrections_zap`:**
+* **`corrections_main`:**
+* **`corrections_project`:**
+* **`corrections_dob`:**
 
 ## Output tables
 * **`kpdb`:** Final output of KPDB 
