@@ -90,4 +90,4 @@ match review, and get excluded from the final KPDB output.
 * **`corrections_dob`:**
 
 ## Output tables
-* **`kpdb`:** Final output of KPDB 
+* **`kpdb`:** Final output of KPDB, created in [_export.sql](https://github.com/NYCPlanning/db-knownprojects/blob/dev/knownprojects_build/sql/_export.sql). Only difference from `_kpdb` is which fields are included.
