@@ -52,7 +52,21 @@ match review, and get excluded from the final KPDB output.
     include `dcp_housing` records and `combined` records that did not match with other records in the two stages of identifying 
     spatial overlaps.
 
-* **`deduped_units`:**
+* **`deduped_units`:** This table contains results from the automatic deduplication of units in [dedup_units.py](https://github.com/NYCPlanning/db-knownprojects/blob/dev/knownprojects_build/python/dedup_units.py). Units get subtracted within a project based on the following hierarchy, where units from lower-number sources get subtracted from units with higher-number sources.
+   ```
+   hierarchy = {
+        "DOB": 1,
+        "HPD Projected Closings": 2,
+        "HPD RFPs": 3,
+        "EDC Projected Projects": 4,
+        "DCP Application": 5,
+        "Empire State Development Projected Projects": 6,
+        "Neighborhood Study Rezoning Commitments": 7,
+        "Neighborhood Study Projected Development Sites": 8,
+        "DCP Planner-Added Projects": 9,
+    }
+    ```
+
 * **`_kpdb`:**
 
 ## Review tables
