@@ -43,7 +43,8 @@ match review, and get excluded from the final KPDB output.
     forming arrays of individual `record_ids`, called
     `project_record_ids`. Two of the neighborhood study sources are not
     included, as units from these sources do not deduplicate with other sources. This table then gets used to create `review_project` (see 
-    below) for review.
+    below) for review. If there are corrections in `corrections_project`, these get applied to move `record_ids` between projects after the 
+    initial identification of spatial overlaps.
 * **`project_record_ids`:**
 * **`deduped_units`:**
 * **`_kpdb`:**
