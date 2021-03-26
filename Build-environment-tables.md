@@ -1,6 +1,7 @@
 # Description of tables in the knownprojects build environment
 
 ## Source tables
+The following source tables are pre-processed and loaded from DigitalOcean. Raw data for all non-ZAP sources, along with their preprocessed versions, are available in the private repo [db-knownprojects-data](https://github.com/NYCPlanning/db-knownprojects-data).
 + **`dcp_projects`:**
 + **`dcp_projectactions`:**
 + **`dcp_projectbbls`:**
