@@ -17,7 +17,7 @@ The following source tables are pre-processed and loaded from DigitalOcean. Raw 
 * **`hpd_rfp`:** HPD Requests For Proposals source data. Has one record per BBL.
 
 ## Intermediate tables
-* **`dcp_application`:**
+* **`dcp_application`:** Pulls fields from the three ZAP input tables to create all fields necessary for KPDB. Also includes several flags to aid in the [ZAP review process](https://github.com/NYCPlanning/db-knownprojects/wiki/Corrections---ZAP-project-add-removal). Zap records are excluded if they have a status of "record closed," "terminated," or "withdrawn." Includes projects from after 2010 or from an unspecified date. Projects with a clear indication of residential components are flagged for review. Other flags indicate whether a project existed in the previous version of KPDB, and whether the project was explicitly added/removed via the `corrections_zap` table.
 * **`dcp_housing_poly`:** Housing database with formatted dates, BBL geometries, phasing, and boolean flags. Created in [dcp_housing.sql](https://github.com/NYCPlanning/db-knownprojects/blob/dev/knownprojects_build/sql/dcp_housing.sql).
    - Excludes demolitions and withdrawn jobs.
    - For class A, exludes jobs with no residential unit change, 
