@@ -75,9 +75,13 @@ match review, and get excluded from the final KPDB output.
     table has a boolean flag indicating cases where records are part of a multi-record project (identified from spatial overlap). Also 
     includes a boolean flag indicating missing geometry. This is because geometries to not get exported in the CSV versions of this table. 
     Created in [review_project.sql](https://github.com/NYCPlanning/db-knownprojects/blob/dev/knownprojects_build/sql/review_project.sql).
-* **`review_dob`:** 
-* **`corrections_applied`:**
-* **`corrections_not_applied`:**
+* **`review_dob`:** Contains spatially-overlapping DOB and non-DOB records from `combined` (excluding those from Neighborhood Study Rezoning 
+    Commitments and Future Neighborhood Studies). In cases where the non-DOB record is part of a multi-record project, all other records 
+    associated with that project are also included. There are several boolean flags in this table to aid in review. The field `dob_multimatch` 
+    is 1 for DOB records that overlap with more than one project. All non-DOB records in these projects get flagged with 
+    `project_has_dob_multi`. Created in [review_dob.sql](https://github.com/NYCPlanning/db-knownprojects/blob/dev/knownprojects_build/sql/review_dob.sql).
+* **`corrections_applied`:** Contains all successfully-applied corrections from `corrections_main`
+* **`corrections_not_applied`:** Contains corrections from `corrections_main` that could not get applied, either because the field wasn't valid or the old_value did not match any existing records.
 
 ## Corrections tables
 * **`corrections_zap`:**
