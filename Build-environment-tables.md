@@ -67,7 +67,7 @@ match review, and get excluded from the final KPDB output.
     }
     ```
 
-* **`_kpdb`:** Contains all records from `combined` except for DOB records containing only class B units. Joined onto these records are the deduplicated `units_net` from `deduped_units`. This field gets multiplied by phasing proportions to calculate phased unit counts.
+* **`_kpdb`:** Contains all records from `combined` except for DOB records containing only class B units. Joined onto these records are the deduplicated `units_net` from `deduped_units`. This field gets multiplied by phasing proportions to calculate phased unit counts. Created in [create_kpdb.sql](https://github.com/NYCPlanning/db-knownprojects/blob/dev/knownprojects_build/sql/create_kpdb.sql).
 
 ## Review tables
 * **`review_project`:** Contains records from `combined`, excluding those from sources DOB, Neighborhood Study Rezoning Commitments, and 
