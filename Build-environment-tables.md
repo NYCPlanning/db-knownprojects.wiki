@@ -27,7 +27,16 @@ units are included. These records only provide context for DOB
 match review, and get excluded from the final KPDB output.
    - Polygon geometries come from a join with mappluto on BBL, primarily, and a spatial join secondarily.
 
-* **`combined`:** A combination of all project-level tables
+* **`combined`:** Contains a combination of input data with a shared schema. For several 
+    data sources, this involves joining on BBL with dcp_mappluto_wi to get lot-level
+    polygon geometry. For some input datasets, a rows get collapsed to the level of
+    a project. In these cases, the unique IDs for input data rows get stored in 
+    the field `record_id_input` as an array. If no collapsing was necessary (i.e. 
+    each project a single record in the a given source data table), the `record_id_input`
+    array only contains the `record_id`. In cases where there is no unique project-level
+    ID, the `record_id` gets assigned from a hash of the `uids` in `record_id_input`.
+    This table contains standardized of statuses, initial phasing assumptions,
+    and boolean flags. Created in [combine.sql](https://github.com/NYCPlanning/db-knownprojects/blob/dev/knownprojects_build/sql/combine.sql)
 
 ## Review tables
 * **`review_project`:** 
