@@ -1,11 +1,10 @@
 # Description of tables in the knownprojects build environment
 
 ## Source tables
-DCP application data requires a lot more pre-processing than the other sources. See the ZAP table section below.
-
-* **`dcp_application`:**
++ **`dcp_projects`:**
++ **`dcp_projectactions`:**
++ **`dcp_projectbbls`:**
 * **`dcp_housing`:** A copy of the [housing database](https://github.com/NYCPlanning/db-developments)
-* **`dcp_housing_poly`:** Housing database with formatted dates, BBL geometries, and shared schema. Created in [dcp_housing.sql](https://github.com/NYCPlanning/db-knownprojects/blob/dev/knownprojects_build/sql/dcp_housing.sql)
 * **`dcp_knownprojects`:** KPDB from previous release
 * **`dcp_n_study`:** Neighborhood study rezoning commitment input data
 * **`dcp_n_study_future`:** Input data for future neighborhood studies
@@ -16,13 +15,21 @@ DCP application data requires a lot more pre-processing than the other sources. 
 * **`hpd_pc`:** HPD projected closings source data
 * **`hpd_rfp`:** HPD Requests For Proposals source data. Has one record per BBL.
 
-## ZAP tables
-+ **`dcp_projects`:**
-+ **`dcp_projectactions`:**
-+ **`dcp_projectbbls`:**
+## Intermediate tables
+* **`dcp_application`:**
+* **`dcp_housing_poly`:** Housing database with formatted dates, BBL geometries, phasing, and boolean flags. Created in [dcp_housing.sql](https://github.com/NYCPlanning/db-knownprojects/blob/dev/knownprojects_build/sql/dcp_housing.sql).
+   - Excludes demolitions and withdrawn jobs.
+   - For class A, exludes jobs with no residential unit change, 
+alterations removing units, and jobs where the proposed 
+residential units are 0.
+   - For class B, and record with positive initial or proposed
+units are included. These records only provide context for DOB
+match review, and get excluded from the final KPDB output.
+   - Polygon geometries come from a join with mappluto on BBL, primarily, and a spatial join secondarily.
+
+* **`combined`:** A combination of all project-level tables
 
 ## Review tables
-* **`combined`:** A combination of all project-level tables, excluding DOB records.
 * **`review_project`:** 
 * **`review_dob`:** 
 
