@@ -4,8 +4,12 @@ This is the process to identify related projects from different source tables us
 
 ## Manual Review Methodology
 The purpose of the manual cluster reviews is to identify records from the multiple datasources are indeed referring to the same project and complimentary in their information on the same project. Or is the spatial overlaps between the records simply coincidental and therefore should be separated into different clusters or thereby creating new clusters by themselves. In the second case, we call this a **reassignment of clusters** has occurred. In some cases, the geometry overlapping is due to an incorrect geometry or bbl. Then an additional step of correcting those geometry will take place by either correcting the [source files](https://github.com/NYCPlanning/db-knownprojects/wiki#data-sources) or the record will need to be updated in ZAP. The cluster review is a crucial step in which reviewers should ensure as a later in KPDB process deduplication of the units to avoid over-counting of units. 
+
+### Review Strategies
   
 Redundant information should also be removed in this process. Possible redundancy includes but not limited to 1. Planner added projects now an official application is filed. 2. Multiple DCP application coexists with the same project and often the most updated record should be removed in this case. 
+- Remove projects that do NOT have any residential component. e.g. parking rezoning. 
+- the overlapping geometry may be a larger rezoning that envelopes multiple independent projects. In this case, it is determined that projects should be separated therefore 'declustered'. 
 
 ## Instructions:
 ### Expected corrections file format
