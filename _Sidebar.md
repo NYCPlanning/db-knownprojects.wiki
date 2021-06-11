@@ -13,6 +13,6 @@
   + Clusters Review 
   > 1. [Non-DOB Matching](https://github.com/NYCPlanning/db-knownprojects/wiki/Corrections---Non-DOB-Records-to-Each-Other)
   > 2. [DOB Matching](https://github.com/NYCPlanning/db-knownprojects/wiki/Corrections---Project-to-DOB-Matching)
-  > 3. Planner Input
+  + Planner Input
 ### [Phasing Assumptions](https://github.com/NYCPlanning/db-knownprojects/wiki/Phasing-Assumptions)
 ### [Status Normalization](https://github.com/NYCPlanning/db-knownprojects/wiki/KPDB-status-normalization)
