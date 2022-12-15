@@ -1,5 +1,3 @@
-# zap_record_ids
-
 The new workflow deprecated the existing method of adding and removing with `corrections_zap` table. Instead, giving the research team more control over the ZAP projects included in KPDB. `zap_record_ids` list is the exhaustive list for records included meaning any records not on the list would get dropped after the filtering logics are applied to it. Also based on current logics, any records dropped by the filtering logics would get added back if they are part of this list. 
 
 ## How to add to the list?
