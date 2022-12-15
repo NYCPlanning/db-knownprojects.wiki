@@ -6,10 +6,10 @@
   > 1. [corrections_project](https://github.com/NYCPlanning/db-knownprojects/wiki/Corrections---Non-DOB-Records-to-Each-Other)
   > 2. [corrections_dob](https://github.com/NYCPlanning/db-knownprojects/wiki/Corrections---Project-to-DOB-Matching)
   > 3. [corrections_main](https://github.com/NYCPlanning/db-knownprojects/wiki/Corrections---Main-Process)
-  > 4. [corrections_zap](https://github.com/NYCPlanning/db-knownprojects/wiki/Corrections---ZAP-project-add-removal)
+  > 4. [zap_record_ids](https://github.com/NYCPlanning/db-knownprojects/wiki/zap_record_ids-List)
 
 ### Manual Review Methodology
-  + [ZAP Record Removal](https://github.com/NYCPlanning/db-knownprojects/wiki/Corrections---ZAP-project-add-removal)
+  + [ZAP Record List](https://github.com/NYCPlanning/db-knownprojects/wiki/zap_record_ids-List)
   + Clusters Review 
   > 1. [Non-DOB Matching](https://github.com/NYCPlanning/db-knownprojects/wiki/Corrections---Non-DOB-Records-to-Each-Other)
   > 2. [DOB Matching](https://github.com/NYCPlanning/db-knownprojects/wiki/Corrections---Project-to-DOB-Matching)
