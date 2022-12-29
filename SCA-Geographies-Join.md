@@ -15,7 +15,7 @@ Follow the documentation by Emily to produce the three csvs and qaqc these outpu
 ## 2021_Known_Projects_DB_SCAGeographies_vF_20220214  
 the final deliverable to SCA is going to be created from the three tables from previous step. The way to generate this is with Excel formula and combined into a single xlsx file before sending to SCA. 
 
-The [spreadsheets](https://nyco365.sharepoint.com/sites/NYCPLANNING/cp/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FNYCPLANNING%2Fcp%2FShared%20Documents%2F04%2E%20Knowledge%20Sharing%20and%20Data%2F99%2E%20Archive%2F03%2E%20Known%20Projects%20Database%2F03%2E%202021%20Update%2F04%5FSCA%20Allocations%2FOutput&p=true&ga=1) used to perform the calculations for the previous years. 
+The spreadsheets used to perform the calculations for the previous years are in [this folder](https://nyco365.sharepoint.com/sites/NYCPLANNING/cp/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FNYCPLANNING%2Fcp%2FShared%20Documents%2F04%2E%20Knowledge%20Sharing%20and%20Data%2F99%2E%20Archive%2F03%2E%20Known%20Projects%20Database%2F03%2E%202021%20Update%2F04%5FSCA%20Allocations%2FOutput&p=true&ga=1). 
 
 ##READ ME for HED
 this tab in Emily's KPDB OneNote contains the most detailed step-by-step to do that calculation to output the final ES zone and MS Zone allocation. 
