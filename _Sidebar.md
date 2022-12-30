@@ -18,3 +18,5 @@
   > 2. [Planner-Added Projects](https://github.com/NYCPlanning/db-knownprojects/wiki/Planner-added-projects-table-schema-&-instructions)
 ### [Phasing Assumptions](https://github.com/NYCPlanning/db-knownprojects/wiki/Phasing-Assumptions)
 ### [Status Normalization](https://github.com/NYCPlanning/db-knownprojects/wiki/KPDB-status-normalization)
+
+### [SCA Geographies](https://github.com/NYCPlanning/db-knownprojects/wiki/SCA-Geographies-Join)
