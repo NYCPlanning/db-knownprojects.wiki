@@ -22,5 +22,11 @@ Once you have your issue created and issue number. Go back to the [KPDB data rep
 Once you are inside the [corrections folder](https://github.com/NYCPlanning/db-knownprojects-data/tree/main/corrections), go to `Add file` dropdown and then choose the `Upload files` option. 
 ![Screenshot 2023-01-03 at 11 27 54 AM](https://user-images.githubusercontent.com/32075320/210398844-e190eb45-1eb5-41db-8354-4ca58a0048d6.png)
 
-Once you choose your new corrections spreadsheet to be uploaded and **making sure the name is exactly the same as the file it is going to be replaced**. You can give it some commit messages. **Then select the option to Create a new branch for this commit and start a pull request.** We then highly recommend it to name the branch with the issue number (in this case `206`) included. This would help connect the issue and Pull Request which is addressing the issue. 
+Once you choose your new corrections spreadsheet to be uploaded and **making sure the name is exactly the same as the file it is going to be replaced**. You can give it some commit messages. **Then select the option to Create a new branch for this commit and start a pull request.** We then highly recommend it to name the branch with the issue number (in this case `206`) included. This would help connect the issue and Pull Request which is addressing the issue. When everything looks good to create the Pull Request click on `Propose Changes` and it would take you to the final creation page for Pull Request. 
 ![Screenshot 2023-01-03 at 11 35 46 AM](https://user-images.githubusercontent.com/32075320/210400220-9cfc7e36-7c1e-4998-9e22-83143faac18d.png)
+
+Before finalizing the Pull Request, use the `Reviewers` functionality on the right to tag appropriate EDM member to review the changes which could be viewed as you scroll to the lower bottom of this page. Once they were tagged then click on `Create Pull Request`. 
+![Screenshot 2023-01-03 at 11 44 12 AM](https://user-images.githubusercontent.com/32075320/210401750-862fe6bf-077c-4ce8-854b-918c7aee813e.png)
+
+Now you have a Pull Request created for the changes you want to make and EDM members should be notified by Github with the request to review. It should be noted at least for the early on of the process to not click on `Merge Pull Request` until at least one member of Data Engineering team approved the Pull Request. 
+![Screenshot 2023-01-03 at 11 46 51 AM](https://user-images.githubusercontent.com/32075320/210402190-3e73064a-6ed0-437d-a9e6-67d2adbd3e5a.png)
