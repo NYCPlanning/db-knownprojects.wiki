@@ -1,4 +1,4 @@
-You can build the KPDB without needing any softwares (or data) in your local environment by using the [Github Actions](https://github.com/NYCPlanning/db-knownprojects/actions) functionalities.
+You can build the KPDB without needing any softwares (or data) in your local environment by using the [Github Actions](https://github.com/NYCPlanning/db-knownprojects/actions).
 
 ## the "Build" workflow
 Once you are in the [Github Actions](https://github.com/NYCPlanning/db-knownprojects/actions) page for KPDB. Then navigates to the `Build` workflow using the panel to the left which should bring you to the view below. 
