@@ -16,6 +16,8 @@
   + Planner Input
   > 1. Units correction and cluster identification
   > 2. [Planner-Added Projects](https://github.com/NYCPlanning/db-knownprojects/wiki/Planner-added-projects-table-schema-&-instructions)
+  + [Manual Corrections Ingestion](https://github.com/NYCPlanning/db-knownprojects/wiki/Manual-Corrections-Ingestion)
+  + [Rebuild KPDB After New Corrections]()
 ### [Phasing Assumptions](https://github.com/NYCPlanning/db-knownprojects/wiki/Phasing-Assumptions)
 ### [Status Normalization](https://github.com/NYCPlanning/db-knownprojects/wiki/KPDB-status-normalization)
 
