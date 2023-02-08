@@ -2,6 +2,13 @@
 This is the process to identify related projects from different source tables using spatial-overlap. Project relations are created in [`_project_record_ids.sql`](https://github.com/NYCPlanning/db-knownprojects/blob/dcb9b2ad37c42ffb92e05a99d5691b06a565c87f/knownprojects_build/sql/_project_record_ids.sql). 
 > Note: `DOB`, `Neighborhood Study Rezoning Commitments`, `Future Neighborhood Studies` are excluded from the spatial-overlap process and will be added later
 
+### File Review
+
+The corrections for Non-DOB records can be recorded in the [corrections_project.csv](https://github.com/NYCPlanning/db-knownprojects-data)/[corrections](https://github.com/NYCPlanning/db-knownprojects-data/tree/main/corrections) found in the db-knownprojects-data repo. The files needed to be reviewed in the KPDB output are:
+
+* `review_project.shp, review_project.csv` taking a close look at the `dummy_id` which refers to the cluster ID of the projects. 
+* `corrections_project.csv` is the file in which any necessary corrections are updated and applied in the pipeline.
+
 ## Manual Review Methodology
 The purpose of the manual cluster reviews is to identify records from the multiple datasources are indeed referring to the same project and complimentary in their information on the same project. Or is the spatial overlaps between the records simply coincidental and therefore should be separated into different clusters or thereby creating new clusters by themselves. In the second case, we call this a **reassignment of clusters** has occurred. In some cases, the geometry overlapping is due to an incorrect geometry or bbl. Then an additional step of correcting those geometry will take place by either correcting the [source files](https://github.com/NYCPlanning/db-knownprojects/wiki#data-sources) or the record will need to be updated in ZAP. The cluster review is a crucial step in which reviewers should ensure as a later in KPDB process deduplication of the units to avoid over-counting of units. 
 
