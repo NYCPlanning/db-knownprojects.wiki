@@ -6,7 +6,7 @@ This is the process to identify related projects from different source tables us
 
 The corrections for Non-DOB records can be recorded in the [corrections_project.csv](https://github.com/NYCPlanning/db-knownprojects-data)/[corrections](https://github.com/NYCPlanning/db-knownprojects-data/tree/main/corrections) found in the db-knownprojects-data repo. The files needed to be reviewed in the KPDB output are:
 
-* `review_project.shp, review_project.csv` taking a close look at the `dummy_id` which refers to the cluster ID of the projects. 
+* `review_project.shp, review_project.csv` taking a close look at the `dummy_id` which refers to the cluster ID of the projects and the `record_id` which refers to the record that will need to be reassigned or combined. 
 * `corrections_project.csv` is the file in which any necessary corrections are updated and applied in the pipeline.
 
 ## Manual Review Methodology
